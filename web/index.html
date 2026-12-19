@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Trip</title>
+<meta name="claude:search" content="My Trip, assistant de roadtrip spécialiste de la France et de l'Asie, qui calcule le meilleur ordre de visite des villes, les heures de départ selon le check-in et le check-out des hôtels, et propose un autre mode de transport ou une étape quand un trajet est trop long. On remplit un formulaire (départ, étapes et nuits, fin du voyage), on choisit parmi trois itinéraires proposés, on répond aux questions par des boutons, on ajoute ses hôtels, puis on lit le résultat en onglets : résumé, séjours, programme jour par jour et détail des trajets. Le calcul est fait par un programme Python exécuté dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b1d);--ink:light-dark(#14202a,#e8f0ef);--soft:light-dark(#5b6870,#9fb3b2);--band:#0f6b6f;--band2:light-dark(#e3f0ef,#143033);--acc:#ff6b4a;--line:light-dark(#d5dfde,#24403f);--card:light-dark(#f6faf9,#122628)}
+:root{--acc-texte:light-dark(#b93a14,#ff9a80)}
+a{color:light-dark(#0f6b6f,#6fd8cd)}
+input[type=checkbox]{width:20px;height:20px;accent-color:#0f6b6f}
+#annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:.5rem 0 0;max-width:62ch;color:#d6ecea}
+header .slogan{font-family:Archivo,sans-serif;font-weight:700;line-height:1.25;font-size:clamp(18px,2.4vw,24px);color:#fff;margin-top:.4rem}
+header .slogan b{color:var(--acc);font-weight:800}
+#statut{margin-top:1rem;display:inline-flex;gap:.5rem;align-items:center;background:#0b4f52;border-radius:999px;padding:.35rem .9rem;font-size:14px}
+#statut i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+#statut.pret i{background:#7ee0a8}
+</style>
+<header class="band">
+  <h1>My Trip</h1>
+  <p class="slogan">Votre compagnon préféré pour tous vos roadtrips, <b>spécialiste de la France et de l'Asie</b></p>
+  <p>Un pays, quelques villes ou un itinéraire déjà réservé : l'assistant vous propose des itinéraires, cale vos trajets sur vos hôtels et vous donne votre programme jour par jour.</p>
+  <div id="statut" role="status"><i></i><span id="statut-texte">Chargement du moteur Python…</span></div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,40px);max-width:1240px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 1.6rem;padding:.8rem 0 0}
+legend{font-family:Archivo,sans-serif;font-weight:700;font-size:20px;padding:0 .4rem 0 0}
+label{display:flex;flex-direction:column;gap:.25rem;font-size:14px;color:var(--soft)}
+input,select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 .7rem;color:var(--ink)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem}
+.etape{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem;margin-bottom:.8rem}
+#accueil{grid-column:1/-1;max-width:980px}
+#accueil h2{font-size:28px;margin-bottom:.3rem}
+.profils{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:1rem}
+.profil{display:flex;flex-direction:column;gap:.45rem;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;cursor:pointer;color:var(--ink);font:inherit}
+.profil:hover,.profil:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.profil strong{font-family:Archivo,sans-serif;font-size:18px}
+.profil span{font-size:14px;color:var(--soft)}
+.profil-actuel{font-size:14px;margin:0 0 .4rem}
+.case[hidden]{display:none!important}
+.case{display:flex!important;flex-direction:row!important;align-items:center;gap:.5rem;font-size:15px;margin:.2rem 0 .8rem}
+.case input{width:auto}
+.outils-etapes{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1rem}
+.repartir{display:flex;align-items:end;gap:.4rem}
+.repartir input{width:5.5em}
+.gouts-titre{margin:.9rem 0 .3rem;font-weight:600}
+.gouts{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.gout{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;font-size:14px;cursor:pointer;background:var(--card)}
+.gout input{width:auto;margin:0}
+.gout:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.carte-trajet{margin:.4rem 0 1rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.carte-trajet text{font:12px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.lien-hotel{font-size:14px}
+.lien-hotel a{display:inline-block;padding:.55rem 0;min-height:40px}
+.aide-ville{margin:.3rem 0 0;font-size:13px;color:var(--acc-texte)}
+.aide-ville button{font-size:13px;min-height:32px;padding:0 .3rem;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer}
+.statut{font-size:12px;border-radius:999px;padding:.05rem .5rem;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.statut.ok{border-color:light-dark(#0f6b6f,#6fd8cd);color:light-dark(#0f6b6f,#6fd8cd);font-weight:600}
+.rappels{background:var(--band2);border-radius:12px;padding:1rem 1.1rem;margin:1.2rem 0}
+.rappels h3{margin-bottom:.3rem}.rappels ul{margin:.5rem 0;padding-left:1.1rem;font-size:14px}
+.rappels .alerte{color:var(--acc-texte);font-weight:600}
+.billet{flex:1 1 100%;margin:0}
+.billet summary{font-size:14px;font-weight:500;color:var(--soft);min-height:36px}
+.liste-pays{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.4rem}
+.liste-pays li{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:14px}
+.liste-pays li b{font-size:15px}
+.liste-pays .meteo{color:var(--acc-texte)}
+.liste-pays button{margin-left:auto;min-height:36px}
+.comparaison{overflow-x:auto;margin-top:.8rem}
+.comparaison table{border-collapse:collapse;width:100%;font-size:14px}
+.comparaison th,.comparaison td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.comparaison table{table-layout:fixed}.comparaison tbody th{width:30%;font-weight:600}
+@media(max-width:500px){.comparaison table{font-size:13px}}
+.comparaison thead th{font-family:Archivo,sans-serif}
+.comparaison .meilleur{color:light-dark(#0f6b6f,#6fd8cd);font-weight:700}
+.partage{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.partage textarea{width:100%;min-height:9rem;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:.6rem;background:var(--bg);color:var(--ink)}
+.reprise{background:var(--band2);border-radius:10px;padding:.6rem .9rem;font-size:14px;margin-bottom:1rem}
+.cartes{display:grid;gap:.7rem;margin-top:.8rem}
+.carte{display:flex;flex-direction:column;gap:.3rem;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;cursor:pointer;color:var(--ink);font:inherit}
+.carte:hover,.carte:focus-visible{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.carte strong{font-family:Archivo,sans-serif;font-size:19px}
+.carte-ordre{font-size:14px}
+.alerte-texte{color:var(--acc-texte)}
+.hotels{margin-top:1.6rem;border-top:2px solid var(--ink);padding-top:.8rem}
+.hotels form{display:flex;flex-direction:column;gap:.8rem}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.hotel strong{display:block;margin-bottom:.5rem}
+.hotel-plus-tard{align-self:end;padding-bottom:.7rem}
+.trajet{display:flex;flex-wrap:wrap;align-items:end;gap:.4rem 1rem;margin:0 0 .8rem 1.1rem;padding:.2rem 0 .2rem 1rem;border-left:3px dashed var(--line)}
+.trajet-titre{font-size:14px;font-weight:600;min-width:12rem;padding-bottom:.7rem}
+.trajet label{flex:1 1 220px}
+.etape-tete{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;font-weight:600}
+.bouton{min-height:44px;border-radius:8px;border:1px solid var(--ink);background:transparent;padding:0 1rem;cursor:pointer}
+.bouton.plein{background:var(--acc);border-color:var(--acc);color:#1b0b06;font-weight:600}
+.bouton.lien{border:0;color:var(--soft);text-decoration:underline;padding:0 .3rem}
+.bouton:disabled{opacity:.5;cursor:wait}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.petit{font-size:13px;color:var(--soft)}
+.combo{position:relative}
+.combo input{width:100%}
+.combo input[aria-invalid=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.combo ul{position:absolute;z-index:5;left:0;min-width:max(100%,260px);top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgb(0 0 0/.15);max-height:280px;overflow:auto}
+.combo li{display:flex;justify-content:space-between;gap:.8rem;min-height:40px;align-items:center;padding:0 .6rem;border-radius:6px;cursor:pointer;color:var(--ink);font-size:15px}
+.combo li small{color:var(--soft);font-size:13px}
+.combo li[aria-selected=true]{background:var(--band2)}
+.combo li.rien{cursor:default;color:var(--soft)}
+.erreurs{background:light-dark(#fff0ec,#3a1d16);border-left:4px solid var(--acc);border-radius:0;padding:.7rem 1rem;margin:.8rem 0}
+</style>
+<main class="band">
+<section id="accueil" aria-labelledby="accueil-titre">
+  <h2 id="accueil-titre">Où en êtes-vous ?</h2>
+  <p class="petit">L'assistant s'adapte : choisissez la situation qui vous ressemble.</p>
+  <div class="profils">
+    <button type="button" class="profil" data-profil="1"><strong>J'ai mon itinéraire et mes hôtels</strong><span>L'assistant garde votre ordre, vérifie vos horaires (check-in, trajets trop longs) et calcule votre programme.</span></button>
+    <button type="button" class="profil" data-profil="2"><strong>Je sais seulement dans quel pays aller</strong><span>Donnez le pays et le nombre de nuits : l'assistant propose les villes et répartit les nuits.</span></button>
+    <button type="button" class="profil" data-profil="3"><strong>Je sais quelles villes visiter</strong><span>L'assistant propose le meilleur ordre et trois façons de voyager.</span></button>
+    <button type="button" class="profil" data-profil="4"><strong>J'ai mon itinéraire, pas encore les hôtels</strong><span>L'assistant garde votre ordre ; vous ajoutez les hôtels ensuite, avec des liens pour les chercher.</span></button>
+  </div>
+</section>
+<form id="formulaire" novalidate hidden>
+  <p class="profil-actuel"><span id="profil-titre"></span> · <button type="button" class="bouton lien" id="changer-profil">changer de situation</button></p>
+  <fieldset id="bloc-pays" hidden>
+    <legend>Votre voyage</legend>
+    <div class="grille">
+      <label>Pays<span class="combo"><input id="pays" value="" placeholder="Tapez un pays…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul role="listbox" tabindex="-1" hidden></ul></span></label>
+      <label>Nuits au total<input id="pays-nuits" type="number" min="1" max="60" value="12"></label>
+      <label>Rythme<select id="pays-rythme"><option value="tranquille">tranquille</option><option value="équilibré" selected>équilibré</option><option value="intense">intense</option></select></label>
+    </div>
+    <p class="gouts-titre">Qu'aimez-vous en voyage ? <span class="petit">(plusieurs choix possibles)</span></p>
+    <div class="gouts" id="gouts"></div>
+    <button type="button" class="bouton plein" id="proposer-villes">Proposer des villes</button>
+    <p class="petit" id="pays-aide">Le voyage part de la grande ville d'arrivée du pays et y revient. Vous pourrez modifier la liste.</p>
+    <ul class="liste-pays" id="pays-liste" hidden></ul>
+  </fieldset>
+  <fieldset>
+    <legend>Départ</legend>
+    <div class="grille">
+      <label>Ville de départ<span class="combo"><input id="depart-ville" class="ville" value="" placeholder="Tapez une ville…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul role="listbox" tabindex="-1" hidden></ul></span></label>
+      <label>Date<input id="depart-date" type="date"></label>
+      <label>Heure<input id="depart-heure" type="time" value="08:00"></label>
+    </div>
+    <label class="case" id="auto-label" hidden><input type="checkbox" id="depart-auto"> Peu importe : l'assistant choisit la ville de départ la plus pratique parmi mes étapes</label>
+  </fieldset>
+
+  <fieldset id="bloc-etapes">
+    <legend>Étapes</legend>
+    <p class="petit">0 nuit = simple passage, avec une durée de visite. Entre deux lignes, le mode de transport : « Pas défini » : l'assistant propose les meilleurs modes dans chaque itinéraire ; un mode choisi est gardé et les deux villes restent l'une après l'autre.</p>
+    <label class="case"><input type="checkbox" id="ordre-fixe"> Garder l'ordre de mes étapes (je connais déjà mon itinéraire)</label>
+    <div id="etapes"></div>
+    <div class="outils-etapes">
+      <button type="button" class="bouton" id="ajouter">Ajouter une étape</button>
+      <span class="repartir"><label>Nuits au total<input id="total-nuits" type="number" min="1" max="60"></label><button type="button" class="bouton" id="repartir">Répartir</button></span>
+      <span class="petit" id="repartir-aide" role="status"></span>
+      <button type="button" class="bouton lien" id="exemple">Remplir avec un exemple</button>
+      <button type="button" class="bouton lien" id="vider">Tout effacer</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Fin du voyage</legend>
+    <div class="grille">
+      <label>Où se termine le voyage ?<select id="fin"><option value="boucle">Retour à la ville de départ</option><option value="autre">Une ville de fin de voyage</option></select></label>
+      <label id="fin-ville-label" hidden>Ville de fin<span class="combo"><input id="fin-ville" class="ville" value="" placeholder="Tapez une ville…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul role="listbox" tabindex="-1" hidden></ul></span></label>
+    </div>
+    <p class="petit" id="fin-aide" hidden>Une de vos étapes, ou une autre ville (aéroport du vol retour, agence de location…).</p>
+    <div id="fin-trajet"></div>
+  </fieldset>
+
+  <fieldset id="conduite-bloc" hidden>
+    <legend>Réglages de conduite</legend>
+    <p class="petit">Pour les trajets en voiture : ils servent à calculer les pauses et les trajets trop longs.</p>
+    <div class="grille">
+      <label>Véhicule<select id="p-vehicule"></select></label>
+      <label>Durée de sécurité (h)<input id="p-duree" type="number" min="2" max="12" step="0.5" value="8"></label>
+      <label>Conduite de nuit<select id="p-nuit"><option value="non">non</option><option value="oui">oui</option></select></label>
+      <label>Pauses par trajet<input id="p-pauses" type="number" min="0" max="6" value="0"></label>
+      <label>Durée d'une pause (min)<input id="p-pause" type="number" min="5" max="90" step="5" value="20"></label>
+    </div>
+  </fieldset>
+
+  <div id="erreurs"></div>
+  <button type="submit" class="bouton plein" id="calculer" disabled>Proposer des itinéraires</button>
+</form>
+
+<style>
+#panneau{align-self:start}@media(min-width:901px){#panneau{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}}
+.question{background:var(--band2);border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.question h2{font-size:22px;margin-bottom:.5rem}
+.question p{margin:.3rem 0;white-space:pre-line}
+.choix{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+.choix .bouton{text-align:left;padding:.6rem 1rem;background:var(--bg)}
+.libre{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.libre input{flex:1 1 180px}
+.trace{font-size:13px;color:var(--soft);margin:.4rem 0 1rem}
+.vide{border:2px dashed var(--line);border-radius:12px;padding:2rem;color:var(--soft);text-align:center}
+</style>
+<p id="annonce" role="status" aria-live="polite"></p>
+<section id="panneau" hidden>
+  <div id="question"></div>
+  <div id="resultat"><div class="vide">Le résultat apparaîtra ici.</div></div>
+</section>
+</main>
+
+<style>
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.2rem 0 1.2rem}
+.route b{background:var(--band);color:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:600}
+.route span{color:var(--soft);font-size:14px}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.chiffres div{border-top:3px solid var(--band);padding-top:.4rem}
+.chiffres strong{display:block;font-family:Archivo,sans-serif;font-size:28px;line-height:1.1}
+.onglets{display:flex;gap:.3rem;border-bottom:2px solid var(--line);margin-bottom:1rem;overflow-x:auto;overflow-y:hidden}
+.onglets button{min-height:44px;border:0;background:none;padding:0 .9rem;cursor:pointer;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-2px;flex:none}
+.onglets button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+.jour{border-left:3px solid var(--band);padding:.2rem 0 .6rem 1rem;margin-bottom:.8rem}
+.jour h3{font-size:18px;margin-bottom:.3rem}
+.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:.4rem;font-size:15px}
+.ev time{color:var(--soft);font-variant-numeric:tabular-nums}
+.nuit{margin-top:.3rem;font-size:14px}
+.nuit.alerte{color:var(--acc-texte);font-weight:600}
+.sejour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.sejour small{color:var(--soft);grid-column:1/-1}
+pre.detail{white-space:pre-wrap;background:var(--card);border-radius:8px;padding:.8rem 1rem;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0 0 .7rem}
+ul.points{padding-left:1.2rem}ul.points li{margin-bottom:.4rem}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;max-width:1240px;margin:0 auto}
+</style>
+<footer class="band">Le calcul est fait par le programme Python « roadtrip », exécuté dans votre navigateur avec Pyodide. <span id="nb-villes"></span> Routes : temps réels OpenStreetMap (OSRM), décembre 2026 ; trains en France : horaires SNCF (open data) ; trains d'Asie, bus et bateaux : durées publiées par les compagnies ; vols : vols directs Paris – Asie publiés par les compagnies, autres vols estimés d'après la distance. Une durée estimée est remplacée par celle de votre billet dès que vous l'enregistrez.</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let py = null, calculer = null, reponses = [], historique = [];
+// Parcours : 1. itinéraire (formulaire) → 2. cartes proposées → 3. carte choisie (questions, résultat) → 4. hôtels.
+let carte = null, hotels = null, billets = null, cibleErreurs = null, attente = 'demander', reponsesItineraire = null, voitureCarte = false;
+// Villes et réglages par défaut, recopiés de la maquette : le formulaire se remplit tout de suite, même pendant le chargement de Python.
+let infos = {"zones": {"France": ["Aix-en-Provence", "Annecy", "Arles", "Avignon", "Biarritz", "Bordeaux", "Brest", "Caen", "Cannes", "Carcassonne", "Chamonix", "Clermont-Ferrand", "Colmar", "Dijon", "Grenoble", "La Rochelle", "Lille", "Limoges", "Lourdes", "Lyon", "Marseille", "Metz", "Mont-Saint-Michel", "Montpellier", "Nancy", "Nantes", "Nice", "Nîmes", "Orléans", "Paris", "Perpignan", "Quimper", "Reims", "Rennes", "Rouen", "Saint-Malo", "Sarlat-la-Canéda", "Strasbourg", "Toulouse", "Tours"], "Thaïlande": ["Ayutthaya", "Bangkok", "Chiang Mai", "Chiang Rai", "Hat Yai", "Hua Hin", "Kanchanaburi", "Khao Sok", "Koh Chang", "Koh Lanta", "Koh Lipe", "Koh Phangan", "Koh Phi Phi", "Koh Samui", "Koh Tao", "Krabi", "Pai", "Pattaya", "Phuket", "Sukhothai", "Surat Thani"], "Philippines": ["Baguio", "Banaue", "Bohol", "Boracay", "Cebu", "Coron", "El Nido", "Manille", "Moalboal", "Puerto Princesa", "Siargao", "Vigan"], "Indonésie": ["Bandung", "Canggu", "Denpasar", "Gili Trawangan", "Jakarta", "Kuta Lombok", "Labuan Bajo", "Lac Toba", "Malang", "Mataram", "Medan", "Nusa Penida", "Senggigi", "Surabaya", "Ubud", "Uluwatu", "Yogyakarta"], "Cambodge": ["Battambang", "Kampot", "Koh Rong", "Phnom Penh", "Siem Reap", "Sihanoukville"], "Corée du Sud": ["Busan", "Gyeongju", "Jeju", "Jeonju", "Sokcho", "Séoul"], "Malaisie": ["Cameron Highlands", "George Town", "Ipoh", "Kota Kinabalu", "Kuala Lumpur", "Kuching", "Langkawi", "Malacca", "Perhentian", "Tioman"], "Vietnam": ["Can Tho", "Da Nang", "Dalat", "Ha Giang", "Ha Long", "Hanoï", "Hoi An", "Hué", "Hô Chi Minh-Ville", "Mui Ne", "Nha Trang", "Ninh Binh", "Phong Nha", "Phu Quoc", "Sapa"], "Chine": ["Canton", "Chengdu", "Guilin", "Hangzhou", "Hong Kong", "Kunming", "Lijiang", "Pékin", "Shanghai", "Suzhou", "Xi'an", "Yangshuo", "Zhangjiajie"], "Japon": ["Fukuoka", "Hakone", "Hiroshima", "Kanazawa", "Kawaguchiko", "Kyoto", "Nagoya", "Nara", "Nikko", "Okinawa", "Osaka", "Sapporo", "Sendai", "Takayama", "Tokyo"], "Taïwan": ["Hualien", "Kaohsiung", "Kenting", "Taichung", "Tainan", "Taipei"], "Laos": ["Luang Prabang", "Pakse", "Si Phan Don", "Vang Vieng", "Vientiane"], "Singapour": ["Singapour"]}, "vehicules": ["voiture", "van", "moto"], "preferences": {"mode": "voiture", "duree_securite": 480, "conduite_nuit": false, "nb_pauses": 0, "duree_pause": 20, "proposer_mode": true, "attente": "demander"}, "regions": {"George Town": "Penang", "Phuket": "Phuket", "Krabi": "Krabi", "Jakarta": "Java", "Bandung": "Java", "Yogyakarta": "Java", "Malang": "Java", "Surabaya": "Java", "Denpasar": "Bali", "Ubud": "Bali", "Puerto Princesa": "Palawan", "El Nido": "Palawan", "Cebu": "Cebu", "Fukuoka": "Kyushu", "Sapporo": "Hokkaido", "Jeju": "Jeju", "Hong Kong": "Hong Kong", "Canggu": "Bali", "Uluwatu": "Bali", "Mataram": "Lombok", "Senggigi": "Lombok", "Kuta Lombok": "Lombok", "Koh Samui": "Îles du golfe de Thaïlande", "Koh Phangan": "Îles du golfe de Thaïlande", "Koh Tao": "Îles du golfe de Thaïlande", "Koh Lanta": "Krabi", "Medan": "Sumatra", "Lac Toba": "Sumatra", "Kota Kinabalu": "Bornéo", "Kuching": "Bornéo", "Moalboal": "Cebu"}, "coords": {"Paris": [48.8566, 2.3522], "Lyon": [45.764, 4.8357], "Marseille": [43.2965, 5.3698], "Dijon": [47.322, 5.0415], "Lille": [50.6292, 3.0573], "Strasbourg": [48.5734, 7.7521], "Bordeaux": [44.8378, -0.5792], "Toulouse": [43.6047, 1.4442], "Nantes": [47.2184, -1.5536], "Rennes": [48.1173, -1.6778], "Nice": [43.7102, 7.262], "Montpellier": [43.6108, 3.8767], "Nîmes": [43.8367, 4.3601], "Avignon": [43.9493, 4.8055], "Aix-en-Provence": [43.5297, 5.4474], "Grenoble": [45.1885, 5.7245], "Annecy": [45.8992, 6.1294], "Chamonix": [45.9237, 6.8694], "Clermont-Ferrand": [45.7772, 3.087], "Tours": [47.3941, 0.6848], "Orléans": [47.903, 1.9093], "Reims": [49.2583, 4.0317], "Metz": [49.1193, 6.1757], "Nancy": [48.6921, 6.1844], "Colmar": [48.0794, 7.3585], "Rouen": [49.4432, 1.0999], "Caen": [49.1829, -0.3707], "Saint-Malo": [48.6493, -2.0257], "Mont-Saint-Michel": [48.6361, -1.5115], "Brest": [48.3904, -4.4861], "Quimper": [47.996, -4.1024], "La Rochelle": [46.1603, -1.1511], "Biarritz": [43.4832, -1.5586], "Lourdes": [43.0947, -0.0459], "Carcassonne": [43.213, 2.3491], "Perpignan": [42.6887, 2.8948], "Arles": [43.6766, 4.6278], "Cannes": [43.5528, 7.0174], "Limoges": [45.8336, 1.2611], "Sarlat-la-Canéda": [44.889, 1.2165], "Kuala Lumpur": [3.139, 101.6869], "George Town": [5.4141, 100.3288], "Malacca": [2.1896, 102.2501], "Ipoh": [4.5975, 101.0901], "Cameron Highlands": [4.4718, 101.3767], "Singapour": [1.2903, 103.852], "Bangkok": [13.7563, 100.5018], "Chiang Mai": [18.7883, 98.9853], "Phuket": [7.8804, 98.3923], "Krabi": [8.0863, 98.9063], "Ayutthaya": [14.3532, 100.5689], "Chiang Rai": [19.9105, 99.8406], "Pattaya": [12.9236, 100.8825], "Hat Yai": [7.0086, 100.4747], "Phnom Penh": [11.5564, 104.9282], "Siem Reap": [13.3671, 103.8448], "Kampot": [10.6104, 104.1815], "Vientiane": [17.9757, 102.6331], "Luang Prabang": [19.8856, 102.1347], "Vang Vieng": [18.9235, 102.4478], "Hanoï": [21.0278, 105.8342], "Ha Long": [20.9599, 107.0425], "Ninh Binh": [20.2506, 105.9745], "Sapa": [22.3364, 103.8438], "Hué": [16.4637, 107.5909], "Da Nang": [16.0544, 108.2022], "Hoi An": [15.8801, 108.338], "Nha Trang": [12.2388, 109.1967], "Dalat": [11.9404, 108.4583], "Hô Chi Minh-Ville": [10.8231, 106.6297], "Jakarta": [-6.2088, 106.8456], "Bandung": [-6.9175, 107.6191], "Yogyakarta": [-7.7956, 110.3695], "Malang": [-7.9666, 112.6326], "Surabaya": [-7.2575, 112.7521], "Denpasar": [-8.6705, 115.2126], "Ubud": [-8.5069, 115.2625], "Manille": [14.5995, 120.9842], "Baguio": [16.4023, 120.596], "Vigan": [17.5747, 120.3869], "Banaue": [16.9119, 121.0594], "Puerto Princesa": [9.7392, 118.7353], "El Nido": [11.1956, 119.4075], "Cebu": [10.3157, 123.8854], "Tokyo": [35.6762, 139.6503], "Kyoto": [35.0116, 135.7681], "Osaka": [34.6937, 135.5023], "Hiroshima": [34.3853, 132.4553], "Nagoya": [35.1815, 136.9066], "Kanazawa": [36.5613, 136.6562], "Nara": [34.6851, 135.8048], "Hakone": [35.2324, 139.1069], "Nikko": [36.7199, 139.6982], "Takayama": [36.1461, 137.2522], "Sendai": [38.2682, 140.8694], "Fukuoka": [33.5904, 130.4017], "Sapporo": [43.0618, 141.3545], "Séoul": [37.5665, 126.978], "Busan": [35.1796, 129.0756], "Gyeongju": [35.8562, 129.2247], "Jeonju": [35.8242, 127.148], "Sokcho": [38.207, 128.5918], "Jeju": [33.4996, 126.5312], "Taipei": [25.033, 121.5654], "Taichung": [24.1477, 120.6736], "Tainan": [22.9999, 120.227], "Kaohsiung": [22.6273, 120.3014], "Hualien": [23.9872, 121.6015], "Pékin": [39.9042, 116.4074], "Shanghai": [31.2304, 121.4737], "Xi'an": [34.3416, 108.9398], "Chengdu": [30.5728, 104.0668], "Guilin": [25.2736, 110.29], "Hangzhou": [30.2741, 120.1551], "Suzhou": [31.2989, 120.5853], "Canton": [23.1291, 113.2644], "Hong Kong": [22.3193, 114.1694], "Zhangjiajie": [29.1171, 110.4792], "Canggu": [-8.6478, 115.1385], "Uluwatu": [-8.8291, 115.0849], "Mataram": [-8.5833, 116.1167], "Senggigi": [-8.4917, 116.0447], "Kuta Lombok": [-8.895, 116.277], "Surat Thani": [9.1382, 99.3215], "Koh Samui": [9.512, 100.0136], "Koh Phangan": [9.712, 99.994], "Koh Tao": [10.0956, 99.8404], "Pai": [19.3583, 98.4404], "Koh Lanta": [7.624, 99.043], "Hua Hin": [12.5684, 99.9577], "Kanchanaburi": [14.0228, 99.5328], "Sukhothai": [17.0071, 99.8235], "Khao Sok": [8.922, 98.528], "Koh Phi Phi": [7.7407, 98.7784], "Koh Lipe": [6.4886, 99.3047], "Koh Chang": [12.055, 102.325], "Phu Quoc": [10.217, 103.96], "Mui Ne": [10.933, 108.287], "Ha Giang": [22.8233, 104.9836], "Phong Nha": [17.6, 106.31], "Can Tho": [10.0452, 105.7469], "Battambang": [13.0957, 103.2022], "Sihanoukville": [10.6093, 103.5296], "Koh Rong": [10.7, 103.26], "Pakse": [15.1202, 105.7999], "Si Phan Don": [13.957, 105.914], "Nusa Penida": [-8.7275, 115.5444], "Gili Trawangan": [-8.35, 116.04], "Labuan Bajo": [-8.4964, 119.8877], "Medan": [3.5952, 98.6722], "Lac Toba": [2.67, 98.87], "Langkawi": [6.35, 99.8], "Kota Kinabalu": [5.9804, 116.0735], "Kuching": [1.5533, 110.3592], "Perhentian": [5.91, 102.74], "Tioman": [2.82, 104.16], "Boracay": [11.9674, 121.9248], "Coron": [12.005, 120.204], "Bohol": [9.6476, 123.8546], "Siargao": [9.784, 126.159], "Moalboal": [9.94, 123.395], "Okinawa": [26.2124, 127.6809], "Kawaguchiko": [35.5, 138.76], "Yangshuo": [24.7781, 110.4966], "Lijiang": [26.8721, 100.2299], "Kunming": [25.0389, 102.7183], "Kenting": [21.9447, 120.798]}, "lieux": {"description": "Excursions d'une journée (visitées depuis une ville où l'on dort) et destinations hors du champ du projet (France, Asie du Sud-Est et de l'Est).", "excursions": {"jiufen": {"nom": "Jiufen", "depuis": "Taipei", "trajet": "1 h en bus"}, "kamakura": {"nom": "Kamakura", "depuis": "Tokyo", "trajet": "1 h en train"}, "miyajima": {"nom": "Miyajima", "depuis": "Hiroshima", "trajet": "1 h en train et en ferry"}, "himeji": {"nom": "Himeji", "depuis": "Osaka", "trajet": "1 h en train"}, "kobe": {"nom": "Kobe", "depuis": "Osaka", "trajet": "30 min en train"}, "shirakawa-go": {"nom": "Shirakawa-go", "depuis": "Takayama", "trajet": "1 h en bus"}, "shirakawago": {"nom": "Shirakawa-go", "depuis": "Takayama", "trajet": "1 h en bus"}, "bromo": {"nom": "le mont Bromo", "depuis": "Malang", "trajet": "excursion de nuit pour le lever du soleil, environ 3 h de route"}, "macao": {"nom": "Macao", "depuis": "Hong Kong", "trajet": "1 h en ferry"}, "macau": {"nom": "Macao", "depuis": "Hong Kong", "trajet": "1 h en ferry"}, "shenzhen": {"nom": "Shenzhen", "depuis": "Hong Kong", "trajet": "1 h en métro et en train"}, "grande muraille": {"nom": "la Grande Muraille", "depuis": "Pékin", "trajet": "1 h 30 en bus"}}, "hors_zone": {"inde": "Inde", "delhi": "Inde", "new delhi": "Inde", "mumbai": "Inde", "bombay": "Inde", "jaipur": "Inde", "agra": "Inde", "goa": "Inde", "varanasi": "Inde", "benares": "Inde", "kerala": "Inde", "calcutta": "Inde", "kolkata": "Inde", "udaipur": "Inde", "rishikesh": "Inde", "nepal": "Népal", "katmandou": "Népal", "kathmandu": "Népal", "pokhara": "Népal", "sri lanka": "Sri Lanka", "colombo": "Sri Lanka", "kandy": "Sri Lanka", "ella": "Sri Lanka", "galle": "Sri Lanka", "sigiriya": "Sri Lanka", "maldives": "Maldives", "male": "Maldives", "birmanie": "Birmanie", "myanmar": "Birmanie", "yangon": "Birmanie", "rangoun": "Birmanie", "bagan": "Birmanie", "mandalay": "Birmanie", "lac inle": "Birmanie", "bhoutan": "Bhoutan", "thimphou": "Bhoutan", "mongolie": "Mongolie", "oulan-bator": "Mongolie", "oulan bator": "Mongolie", "dubai": "Émirats arabes unis", "abu dhabi": "Émirats arabes unis", "raja ampat": "Indonésie (régions pas encore couvertes)", "toraja": "Indonésie (régions pas encore couvertes)", "sulawesi": "Indonésie (régions pas encore couvertes)", "papouasie": "Indonésie (régions pas encore couvertes)", "italie": "Italie", "rome": "Italie", "roma": "Italie", "florence": "Italie", "venise": "Italie", "venezia": "Italie", "milan": "Italie", "naples": "Italie", "bologne": "Italie", "espagne": "Espagne", "madrid": "Espagne", "barcelone": "Espagne", "barcelona": "Espagne", "seville": "Espagne", "sevilla": "Espagne", "valence": "Espagne", "grenade": "Espagne", "bilbao": "Espagne", "etats-unis": "États-Unis", "usa": "États-Unis", "los angeles": "États-Unis", "san francisco": "États-Unis", "las vegas": "États-Unis", "new york": "États-Unis", "grand canyon": "États-Unis", "san diego": "États-Unis", "phoenix": "États-Unis", "maroc": "Maroc", "marrakech": "Maroc", "marrakesh": "Maroc", "fes": "Maroc", "fez": "Maroc", "casablanca": "Maroc", "rabat": "Maroc", "chefchaouen": "Maroc", "essaouira": "Maroc", "australie": "Australie", "sydney": "Australie", "melbourne": "Australie", "brisbane": "Australie", "canberra": "Australie", "byron bay": "Australie", "gold coast": "Australie"}}, "nuits_conseillees": {"Aix-en-Provence": 2, "Annecy": 2, "Arles": 1, "Avignon": 2, "Ayutthaya": 1, "Baguio": 1, "Banaue": 2, "Bandung": 1, "Bangkok": 3, "Battambang": 2, "Biarritz": 2, "Bohol": 3, "Boracay": 3, "Bordeaux": 2, "Brest": 1, "Busan": 3, "Caen": 2, "Cameron Highlands": 2, "Can Tho": 2, "Canggu": 3, "Cannes": 2, "Canton": 1, "Carcassonne": 1, "Cebu": 3, "Chamonix": 2, "Chengdu": 2, "Chiang Mai": 3, "Chiang Rai": 2, "Clermont-Ferrand": 1, "Colmar": 1, "Coron": 3, "Da Nang": 2, "Dalat": 2, "Denpasar": 1, "Dijon": 1, "El Nido": 3, "Fukuoka": 2, "George Town": 2, "Gili Trawangan": 3, "Grenoble": 1, "Guilin": 3, "Gyeongju": 2, "Ha Giang": 3, "Ha Long": 1, "Hakone": 1, "Hangzhou": 2, "Hanoï": 3, "Hat Yai": 1, "Hiroshima": 2, "Hoi An": 3, "Hong Kong": 3, "Hua Hin": 3, "Hualien": 2, "Hué": 2, "Hô Chi Minh-Ville": 3, "Ipoh": 1, "Jakarta": 1, "Jeju": 3, "Jeonju": 1, "Kampot": 2, "Kanazawa": 2, "Kanchanaburi": 2, "Kaohsiung": 2, "Kawaguchiko": 2, "Kenting": 2, "Khao Sok": 2, "Koh Chang": 3, "Koh Lanta": 4, "Koh Lipe": 3, "Koh Phangan": 3, "Koh Phi Phi": 2, "Koh Rong": 3, "Koh Samui": 3, "Koh Tao": 3, "Kota Kinabalu": 3, "Krabi": 3, "Kuala Lumpur": 3, "Kuching": 2, "Kunming": 1, "Kuta Lombok": 3, "Kyoto": 3, "La Rochelle": 2, "Labuan Bajo": 3, "Lac Toba": 3, "Langkawi": 3, "Lijiang": 3, "Lille": 2, "Limoges": 1, "Lourdes": 1, "Luang Prabang": 3, "Lyon": 2, "Malacca": 2, "Malang": 2, "Manille": 2, "Marseille": 2, "Mataram": 1, "Medan": 1, "Metz": 1, "Moalboal": 2, "Mont-Saint-Michel": 1, "Montpellier": 2, "Mui Ne": 2, "Nagoya": 1, "Nancy": 1, "Nantes": 2, "Nara": 1, "Nha Trang": 2, "Nice": 3, "Nikko": 1, "Ninh Binh": 2, "Nusa Penida": 2, "Nîmes": 1, "Okinawa": 3, "Orléans": 1, "Osaka": 2, "Pai": 3, "Pakse": 1, "Paris": 3, "Pattaya": 2, "Perhentian": 3, "Perpignan": 1, "Phnom Penh": 2, "Phong Nha": 2, "Phu Quoc": 4, "Phuket": 3, "Puerto Princesa": 2, "Pékin": 4, "Quimper": 1, "Reims": 1, "Rennes": 1, "Rouen": 1, "Saint-Malo": 2, "Sapa": 2, "Sapporo": 3, "Sarlat-la-Canéda": 2, "Sendai": 1, "Senggigi": 2, "Shanghai": 3, "Si Phan Don": 3, "Siargao": 4, "Siem Reap": 3, "Sihanoukville": 1, "Singapour": 3, "Sokcho": 2, "Strasbourg": 2, "Sukhothai": 2, "Surabaya": 1, "Surat Thani": 1, "Suzhou": 1, "Séoul": 4, "Taichung": 1, "Tainan": 2, "Taipei": 4, "Takayama": 2, "Tioman": 3, "Tokyo": 4, "Toulouse": 2, "Tours": 2, "Ubud": 3, "Uluwatu": 2, "Vang Vieng": 2, "Vientiane": 1, "Vigan": 1, "Xi'an": 2, "Yangshuo": 3, "Yogyakarta": 3, "Zhangjiajie": 2}, "pays_proposables": ["Cambodge", "Chine", "Corée du Sud", "France", "Indonésie", "Japon", "Laos", "Malaisie", "Philippines", "Taïwan", "Thaïlande", "Vietnam"], "gouts": {"plage": "plages et îles", "culture": "culture et histoire", "nature": "nature et randonnée", "gastronomie": "gastronomie", "fete": "vie nocturne", "ville": "grandes villes et shopping", "calme": "calme et détente", "famille": "en famille"}};
+
+const EXEMPLE = [
+  {ville:'Bangkok', nuits:2, hotel:'Riverside Hotel', ci_debut:'14:00', ci_fin:'22:00', check_out:'12:00', visite:''},
+  {ville:'Phuket', nuits:3, hotel:'Kata Beach Resort', ci_debut:'15:00', ci_fin:'23:00', check_out:'11:00', visite:''},
+  {ville:'Kuala Lumpur', nuits:0, hotel:'', ci_debut:'', ci_fin:'', check_out:'', visite:'3'}
+];
+
+function statut(texte, pret) { $('statut-texte').textContent = texte; $('statut').classList.toggle('pret', !!pret); }
+
+// ---- Champ de ville : on tape, la liste s'affine (accents et majuscules ignorés, noms locaux acceptés) ----
+const ALIAS = {"kl": "Kuala Lumpur", "penang": "George Town", "pulau pinang": "George Town", "georgetown": "George Town", "melaka": "Malacca", "bkk": "Bangkok", "krung thep": "Bangkok", "chiangmai": "Chiang Mai", "marseilles": "Marseille", "lyons": "Lyon", "venezia": "Venise", "firenze": "Florence", "napoli": "Naples", "milano": "Milan", "bologna": "Bologne", "barcelona": "Barcelone", "sevilla": "Séville", "valencia": "Valence", "granada": "Grenade", "fez": "Fès", "marrakesh": "Marrakech", "la": "Los Angeles", "sf": "San Francisco", "vegas": "Las Vegas", "saigon": "Hô Chi Minh-Ville", "ho chi minh": "Hô Chi Minh-Ville", "hcmc": "Hô Chi Minh-Ville", "hanoi": "Hanoï", "hue": "Hué", "halong": "Ha Long", "baie d'along": "Ha Long", "da lat": "Dalat", "singapore": "Singapour", "seoul": "Séoul", "beijing": "Pékin", "peking": "Pékin", "guangzhou": "Canton", "xian": "Xi'an", "hongkong": "Hong Kong", "manila": "Manille", "jogja": "Yogyakarta", "jogjakarta": "Yogyakarta", "mont saint michel": "Mont-Saint-Michel", "sarlat": "Sarlat-la-Canéda", "aix": "Aix-en-Provence", "clermont": "Clermont-Ferrand", "lombok": "Mataram", "kuta": "Kuta Lombok", "gili": "Senggigi", "seminyak": "Canggu", "sanur": "Denpasar", "bali": "Denpasar", "samui": "Koh Samui", "ko samui": "Koh Samui", "ko pha ngan": "Koh Phangan", "ko phangan": "Koh Phangan", "phangan": "Koh Phangan", "ko tao": "Koh Tao", "surat": "Surat Thani"};
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const toutesVilles = () => Object.entries(infos.zones).flatMap(([pays, villes]) => villes.map(v => ({ville: v, pays, region: (infos.regions || {})[v] || ''})));
+function villeExacte(texte) {
+  const q = norm(texte);
+  const v = toutesVilles().find(x => norm(x.ville) === q);
+  return v ? v.ville : (ALIAS[q] || null);
+}
+// Ville non reconnue : excursion, pays non couvert ou faute de frappe (même logique que le moteur).
+function distanceTexte(a, b) {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function aideVille(texte) {
+  const q = norm(texte), lieux = infos.lieux || {excursions: {}, hors_zone: {}};
+  if (!q || villeExacte(texte)) return null;
+  const ex = lieux.excursions[q];
+  if (ex) return {texte: `${ex.nom} se visite en excursion d'une journée depuis ${ex.depuis} (${ex.trajet}) :`, ville: ex.depuis};
+  if (lieux.hors_zone[q]) return {texte: `${texte} (${lieux.hors_zone[q]}) n'est pas couvert : My Trip couvre la France, l'Asie du Sud-Est et l'Asie de l'Est.`};
+  let meilleure = null, score = 99;
+  for (const x of toutesVilles()) { const s = distanceTexte(q, norm(x.ville)); if (s < score) { score = s; meilleure = x.ville; } }
+  if (meilleure && score <= Math.max(2, Math.floor(q.length / 4))) return {texte: `${texte} est inconnue. Vouliez-vous dire`, ville: meilleure};
+  return {texte: `${texte} n'est pas encore dans My Trip : choisissez la grande ville la plus proche dans la liste.`};
+}
+document.addEventListener('focusout', ev => {
+  const champ = ev.target;
+  if (!(champ instanceof HTMLInputElement) || !(champ.classList.contains('ville') || ['depart-ville', 'fin-ville'].includes(champ.id))) return;
+  setTimeout(() => {                       // après le choix éventuel dans la liste déroulante
+    const place = champ.closest('label') || champ.parentElement;
+    place.querySelector('.aide-ville')?.remove();
+    const aide = aideVille(champ.value);
+    if (!aide) return;
+    const p = document.createElement('p'); p.className = 'aide-ville'; p.setAttribute('role', 'status');
+    p.textContent = aide.texte + ' ';
+    if (aide.ville) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = aide.ville + ' ?';
+      b.addEventListener('click', () => { champ.value = aide.ville; champ.dispatchEvent(new Event('input', {bubbles: true}));
+        champ.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true})); p.remove(); });
+      p.append(b);
+    }
+    place.append(p);
+  }, 200);
+});
+function chercherVilles(texte) {
+  const q = norm(texte), vues = new Set(), res = [];
+  const ajouter = (x, via) => { if (!vues.has(x.ville)) { vues.add(x.ville); res.push({...x, via}); } };
+  for (const x of toutesVilles()) if (!q || norm(x.ville).startsWith(q)) ajouter(x);
+  for (const [cle, v] of Object.entries(ALIAS)) if (q && cle.startsWith(q)) ajouter(toutesVilles().find(x => x.ville === v), cle);
+  for (const x of toutesVilles()) if (q && x.region && norm(x.region).startsWith(q)) ajouter(x);   // « bali », « lombok »
+  for (const x of toutesVilles()) if (q && (norm(x.ville).includes(q) || norm(x.pays).startsWith(q))) ajouter(x);
+  return res;
+}
+// Pays proposables (au moins deux villes), avec leur nombre de villes ; « thai » trouve « Thaïlande ».
+const paysExact = t => infos.pays_proposables.find(p => norm(p) === norm(t)) || null;
+function chercherPays(texte) {
+  const q = norm(texte), nb = p => (infos.zones[p] || []).length;
+  const liste = infos.pays_proposables.filter(p => norm(p).startsWith(q))
+    .concat(infos.pays_proposables.filter(p => q && !norm(p).startsWith(q) && norm(p).includes(q)));
+  return liste.map(p => ({ville: p, pays: `${nb(p)} villes`}));
+}
+const estPays = input => input.id === 'pays';
+function ouvrirListe(input) {
+  const ul = input.nextElementSibling, res = estPays(input) ? chercherPays(input.value) : chercherVilles(input.value);
+  input._res = res; input._actif = res.length ? 0 : -1;
+  ul.innerHTML = res.length
+    ? res.map((x, k) => `<li role="option" data-k="${k}" aria-selected="${k === 0}">${esc(x.ville)}<small>${esc(x.pays + (x.region ? ' · ' + x.region : ''))}</small></li>`).join('')
+    : `<li class="rien">${estPays(input) ? 'Aucun pays trouvé : My Trip couvre la France, l\'Asie du Sud-Est et l\'Asie de l\'Est' : 'Aucune ville trouvée dans My Trip'}</li>`;
+  ul.hidden = false; input.setAttribute('aria-expanded', 'true');
+}
+function fermerListe(input) { input.nextElementSibling.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+function choisirVille(input, ville) {
+  input.value = ville; input.removeAttribute('aria-invalid'); fermerListe(input);
+  validerVille(input);
+}
+function validerVille(input) {
+  if (estPays(input)) {
+    const pays = paysExact(input.value);
+    if (pays) { input.value = pays; input.removeAttribute('aria-invalid'); }
+    else if (input.value.trim()) input.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  const ville = villeExacte(input.value);
+  if (ville) { input.value = ville; input.removeAttribute('aria-invalid'); }
+  else if (input.value.trim()) input.setAttribute('aria-invalid', 'true');
+  if (input.dataset.etape !== undefined) {
+    const e = etapes[Number(input.dataset.etape)];
+    if (e && e.ville !== (ville || input.value)) { e.ville = ville || input.value; majFinVilles(); perime(); }
+  } else if (input._avant !== input.value) { majTrajets(); perime(); }
+  input._avant = input.value;
+}
+const CHAMP_LISTE = 'input.ville, input#pays';
+let focusSansListe = false;   // focus donné par la page (choix du profil) : la liste ne s'ouvre pas toute seule
+document.addEventListener('focusin', ev => {
+  if (!ev.target.matches(CHAMP_LISTE)) return;
+  ev.target._avant = ev.target.value;
+  if (focusSansListe) { focusSansListe = false; return; }
+  ev.target.select(); ouvrirListe(ev.target);
+});
+document.addEventListener('input', ev => { if (ev.target.matches(CHAMP_LISTE)) { ev.target.removeAttribute('aria-invalid'); ouvrirListe(ev.target); } });
+document.addEventListener('focusout', ev => {
+  if (!ev.target.matches(CHAMP_LISTE)) return;
+  const input = ev.target;
+  fermerListe(input); validerVille(input);
+});
+document.addEventListener('mousedown', ev => {
+  const li = ev.target.closest('.combo li[data-k]');
+  if (!li) return;
+  ev.preventDefault();
+  const input = li.closest('.combo').querySelector('input');
+  choisirVille(input, input._res[Number(li.dataset.k)].ville);
+});
+document.addEventListener('keydown', ev => {
+  if (!ev.target.matches(CHAMP_LISTE)) return;
+  const input = ev.target, ul = input.nextElementSibling, n = (input._res || []).length;
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault();
+    if (ul.hidden) { ouvrirListe(input); return; }
+    if (!n) return;
+    input._actif = (input._actif + (ev.key === 'ArrowDown' ? 1 : n - 1)) % n;
+    ul.querySelectorAll('li').forEach((li, k) => li.setAttribute('aria-selected', k === input._actif));
+    ul.children[input._actif]?.scrollIntoView({block: 'nearest'});
+  } else if (ev.key === 'Enter') {
+    ev.preventDefault();
+    if (!ul.hidden && n && input._actif >= 0) choisirVille(input, input._res[input._actif].ville);
+  } else if (ev.key === 'Escape') fermerListe(input);
+});
+
+function carteEtape(e, i) {
+  const passage = Number(e.nuits) === 0;
+  return `<div class="etape" data-i="${i}">
+    <div class="etape-tete"><span>Étape ${i + 1}</span><button type="button" class="bouton lien" data-suppr="${i}">Retirer</button></div>
+    <div class="grille">
+      <label>Ville<span class="combo"><input class="ville" data-etape="${i}" value="${esc(e.ville)}" placeholder="Tapez une ville…" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul role="listbox" tabindex="-1" hidden></ul></span></label>
+      <label>Nuits<input data-champ="nuits" type="number" min="0" max="30" value="${esc(e.nuits)}"></label>
+      ${passage
+        ? `<label>Durée de visite (h)<input data-champ="visite" type="number" min="0.5" max="12" step="0.5" value="${esc(e.visite)}"></label>`
+        : e.hotelOuvert ? '' : `<p class="petit hotel-plus-tard"><button type="button" class="bouton lien" data-hotel="${i}">J'ai déjà mon hôtel</button><br>sinon : à choisir après l'itinéraire</p>`}
+    </div>
+    ${!passage && e.hotelOuvert ? `<div class="grille">
+      <label>Hôtel<input data-champ="hotel" value="${esc(e.hotel)}" placeholder="Nom de l'hôtel"></label>
+      <label>Check-in à partir de<input data-champ="ci_debut" type="time" value="${esc(e.ci_debut)}"></label>
+      <label>Check-in jusqu'à<input data-champ="ci_fin" type="time" value="${esc(e.ci_fin)}"></label>
+      <label>Check-out avant<input data-champ="check_out" type="time" value="${esc(e.check_out)}"></label></div>` : ''}
+  </div>`;
+}
+
+let profil = null, propositionFaite = false;
+const etapeVide = (ville = '', nuits = 2) => ({ville, nuits, visite: '', transport: '', hotel: '', ci_debut: '15:00',
+  ci_fin: '22:00', check_out: '11:00', hotelOuvert: profil === '1'});
+let etapes = [];
+let finTransport = '', finBillet = {};
+const cleTrajet = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+// Modes possibles d'un trajet : demandés au moteur Python (gardés en mémoire) ; rien tant qu'il se charge.
+const modesConnus = {};
+function modesPour(a, b) {
+  if (!a || !b || a === b) return [];
+  const cle = cleTrajet(a, b);
+  if (!(cle in modesConnus) && calculer) {
+    const [x, y] = cle.split('|');
+    Object.assign(modesConnus, JSON.parse(calculer(JSON.stringify({modes: [[x, y]]}))).modes);
+  }
+  return modesConnus[cle] || [];
+}
+function nomMode(m) { return m === 'vehicule' ? ($('p-vehicule').value || 'voiture') : m; }
+// Les quatre modes sont toujours affichés ; un mode sans données pour ce trajet est grisé, avec la raison.
+const CATEGORIES = [
+  {nom: null, modes: ['vehicule'], raison: 'pas de route entre ces villes'},
+  {nom: 'train', modes: ['train', 'train de nuit'], raison: 'aucune ligne connue'},
+  {nom: 'bus', modes: ['bus', 'bus de nuit'], raison: 'aucune ligne connue'},
+  {nom: 'avion', modes: ['avion'], raison: 'aucun vol connu'},
+  {nom: 'bateau', modes: ['bateau'], raison: 'aucun bateau connu'}
+];
+// Billet déjà réservé (train, bus, avion, bateau) : heures et date, pour caler le programme dessus.
+function champsBillet(valeur, billet, prefixe) {
+  if (!valeur || valeur === 'vehicule') return '';
+  const ouvert = billet.depart || billet.arrivee || billet.date;
+  return `<details class="billet"${ouvert ? ' open' : ''}><summary>Billet déjà réservé ?</summary><div class="grille">
+    <label>Départ<input type="time" ${prefixe}="depart" value="${esc(billet.depart)}"></label>
+    <label>Arrivée<input type="time" ${prefixe}="arrivee" value="${esc(billet.arrivee)}"></label>
+    <label>Date du billet<input type="date" ${prefixe}="date" value="${esc(billet.date)}"></label></div></details>`;
+}
+function ligneTrajet(depuis, vers, valeur, attributs) {
+  const modes = modesPour(depuis, vers);
+  const options = [`<option value="">Pas défini (l'assistant propose)</option>`];
+  for (const c of CATEGORIES) {
+    const nom = c.nom || nomMode('vehicule');
+    const trouve = c.modes.find(m => modes.includes(m));
+    options.push(trouve
+      ? `<option value="${esc(trouve)}"${trouve === valeur ? ' selected' : ''}>${esc(trouve === 'vehicule' ? nom : trouve)}</option>`
+      : `<option disabled>${esc(nom)} : ${c.raison}</option>`);
+  }
+  return `<span class="trajet-titre">${esc(depuis || '…')} → ${esc(vers || '…')}</span>
+    <label>Mode de transport<select ${attributs}>${options.join('')}</select></label>`;
+}
+const villeDepart = () => villeExacte($('depart-ville').value);
+const precedente = i => i === 0 ? villeDepart() : villeExacte(etapes[i - 1].ville);
+function dessinerEtapes() {
+  $('etapes').innerHTML = etapes.map((e, i) => `<div class="trajet" data-i="${i}"></div>` + carteEtape(e, i)).join('');
+  majTrajets(); majListePays();
+}
+function majTrajets() {
+  etapes.forEach((e, i) => {
+    const a = precedente(i), b = villeExacte(e.ville);
+    if (e.transport && !modesPour(a, b).includes(e.transport)) e.transport = '';
+    const div = $('etapes').querySelector(`.trajet[data-i="${i}"]`);
+    if (div) div.innerHTML = ligneTrajet(a, b, e.transport, 'data-champ="transport"') + champsBillet(e.transport, e.billet || {}, 'data-billet');
+  });
+  // Dernier trajet : vers la ville de départ (boucle) ou la ville de fin, si ce n'est pas déjà une étape.
+  const fin = $('fin').value === 'autre' ? villeExacte($('fin-ville').value) : villeDepart();
+  const derniere = etapes.length ? villeExacte(etapes[etapes.length - 1].ville) : villeDepart();
+  const visible = fin && !etapes.some(e => villeExacte(e.ville) === fin);
+  if (!visible || (finTransport && !modesPour(derniere, fin).includes(finTransport))) finTransport = '';
+  $('fin-trajet').className = visible ? 'trajet' : '';
+  $('fin-trajet').innerHTML = visible ? ligneTrajet(derniere, fin, finTransport, 'id="fin-transport"') + champsBillet(finTransport, finBillet, 'data-fin-billet') : '';
+}
+$('fin-trajet').addEventListener('input', ev => {
+  if (ev.target.id === 'fin-transport') { finTransport = ev.target.value; majTrajets(); perime(); }
+  if (ev.target.dataset.finBillet) { finBillet[ev.target.dataset.finBillet] = ev.target.value; perime(); }
+});
+$('p-vehicule').addEventListener('change', majTrajets);
+
+function majFinVilles() { majTrajets(); }
+
+function majFin() {
+  const autre = $('fin').value === 'autre';
+  $('fin-ville-label').hidden = $('fin-aide').hidden = !autre;
+  majTrajets();
+}
+$('fin').addEventListener('change', majFin);
+
+$('etapes').addEventListener('input', ev => {
+  const carte = ev.target.closest('[data-i]'), champ = ev.target.dataset.champ;
+  if (carte && ev.target.dataset.billet) {
+    const e = etapes[Number(carte.dataset.i)];
+    e.billet = {...(e.billet || {}), [ev.target.dataset.billet]: ev.target.value}; perime(); return;
+  }
+  if (!carte || !champ) return;
+  const e = etapes[Number(carte.dataset.i)];
+  e[champ] = ev.target.value;
+  if (champ === 'nuits' || champ === 'ville') {
+    if (champ === 'nuits' && Number(e.nuits) > 0 && !e.ci_debut) Object.assign(e, {ci_debut:'15:00', ci_fin:'22:00', check_out:'11:00'});
+    if (champ === 'nuits' && Number(e.nuits) === 0 && !e.visite) e.visite = '2';
+    dessinerEtapes();
+  }
+  if (champ === 'transport') majTrajets();
+  perime();
+});
+$('etapes').addEventListener('click', ev => {
+  if (ev.target.dataset.hotel !== undefined) { etapes[Number(ev.target.dataset.hotel)].hotelOuvert = true; dessinerEtapes(); return; }
+  const i = ev.target.dataset.suppr;
+  if (i === undefined) return;
+  etapes.splice(Number(i), 1); dessinerEtapes(); perime();
+});
+$('ajouter').addEventListener('click', () => {
+  etapes.push(etapeVide('', 2));
+  dessinerEtapes(); perime();
+});
+document.querySelectorAll('#formulaire > fieldset:not(#conduite-bloc) select, #formulaire > fieldset:not(#conduite-bloc) input').forEach(el => el.addEventListener('input', perime));
+// Réglages de conduite modifiés après le choix d'un itinéraire : on recalcule le même itinéraire.
+$('conduite-bloc').addEventListener('change', () => {
+  if (!carte) { perime(); return; }
+  reponses = []; historique = []; hotels = null; billets = null; reponsesItineraire = null; lancer();
+});
+
+function perime() {
+  majConduite();
+  if (!reponses.length && !carte && !$('resultat').querySelector('.cartes, .onglets')) return;
+  reponses = []; historique = []; carte = null; hotels = null; billets = null; reponsesItineraire = null; reponsesConnues = {};
+  $('question').innerHTML = '';
+  $('resultat').innerHTML = '<div class="vide">Le voyage a changé : cliquez sur « Proposer des itinéraires ».</div>';
+}
+// Les réglages de conduite n'apparaissent que s'il y a un trajet en voiture (choisi, ou dans la carte retenue).
+function majConduite() {
+  const voiture = etapes.some(e => e.transport === 'vehicule') || finTransport === 'vehicule' || voitureCarte;
+  $('conduite-bloc').hidden = !voiture;
+}
+
+function donnees() {
+  return {
+    conduite: {
+      vehicule: $('p-vehicule').value, duree_securite: Math.round(Number($('p-duree').value) * 60),
+      conduite_nuit: $('p-nuit').value === 'oui', nb_pauses: Number($('p-pauses').value), duree_pause: Number($('p-pause').value)
+    },
+    depart: {ville: villeExacte($('depart-ville').value) || $('depart-ville').value, date: $('depart-date').value, heure: $('depart-heure').value,
+             auto: !$('auto-label').hidden && $('depart-auto').checked},
+    destinations: etapes.map(e => ({ville: villeExacte(e.ville) || e.ville, nuits: e.nuits, visite: e.visite, transport: e.transport,
+      ...(e.transport && e.transport !== 'vehicule' && e.billet ? {reserve: e.billet} : {}),
+      ...(e.hotelOuvert && e.hotel.trim() ? {hotel: e.hotel, ci_debut: e.ci_debut, ci_fin: e.ci_fin, check_out: e.check_out} : {})})),
+    ordre_fixe: $('ordre-fixe').checked,
+    fin_transport: finTransport, fin_reserve: finTransport && finTransport !== 'vehicule' ? finBillet : {}, fin: $('fin').value === 'autre' ? (villeExacte($('fin-ville').value) || $('fin-ville').value) : 'boucle',
+    carte, hotels, billets, attente, reponses
+  };
+}
+
+function lancer() {
+  if (!calculer) return;
+  $('erreurs').innerHTML = '';
+  let r;
+  try { r = JSON.parse(calculer(JSON.stringify(donnees()))); }
+  catch (err) { r = {etat: 'impossible', message: 'Erreur du programme : ' + err.message}; }
+  if (r.etat === 'erreurs') {
+    const cible = (cibleErreurs && $(cibleErreurs)) || (hotels ? $('hotels-erreurs') : $('erreurs'));
+    if (cible) {
+      cible.innerHTML = `<div class="erreurs" tabindex="-1">${r.erreurs.map(esc).join('<br>')}</div>`;
+      cible.firstChild.scrollIntoView({block: 'center'}); cible.firstChild.focus({preventScroll: true});
+    }
+    annoncer(`${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} à corriger.`);
+    return;
+  }
+  const trace = historique.length ? `<p class="trace">Vos réponses : ${historique.map(esc).join(' · ')} <button type="button" class="bouton lien" id="refaire">Recommencer les questions</button></p>` : '';
+  cibleErreurs = null;
+  if (r.etat === 'question') {
+    // Une question déjà répondue (attente au check-in…) n'est pas reposée après « Enregistrer mes billets ».
+    const deja = reponsesConnues[cleQuestion(r)];
+    if (deja && reponsesAuto < 20) { reponsesAuto++; reponses.push(deja.valeur); historique.push(deja.texte); lancer(); return; }
+    reponsesAuto = 0; questionCourante = r; afficherQuestion(r, trace); return;
+  }
+  reponsesAuto = 0;
+  $('question').innerHTML = trace;
+  if (r.etat === 'impossible') { $('resultat').innerHTML = `<div class="erreurs">${esc(r.message)}</div>`; return; }
+  if (r.etat === 'cartes') {
+    if (r.depart_choisi) appliquerDepartChoisi(r.depart_choisi);
+    afficherCartes(r.cartes, r.depart_choisi); sauver(); focusTitre();
+    annoncer(`${r.cartes.length} itinéraire${r.cartes.length > 1 ? 's' : ''} proposé${r.cartes.length > 1 ? 's' : ''}.`); return;
+  }
+  if (reponsesItineraire === null) reponsesItineraire = reponses.length;
+  voitureCarte = r.voiture; majConduite();
+  afficherResultat(r); sauver(); focusTitre(); annoncer(`Itinéraire calculé : ${r.temps} de trajet.`);
+}
+// Après un calcul : le titre du résultat reçoit le focus (clavier, lecteur d'écran) et le panneau remonte.
+function focusTitre() {
+  if (innerWidth > 900) $('panneau').scrollTop = 0;
+  const h = $('resultat').querySelector('h2');
+  if (h && !$('erreurs').textContent) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+}
+function annoncer(texte) { $('annonce').textContent = ''; setTimeout(() => { $('annonce').textContent = texte; }, 50); }
+
+function typeChamp(invite) {
+  if (/check-in|check-out|heure/i.test(invite)) return 'time';
+  if (/combien de nuits/i.test(invite)) return 'number';
+  return 'text';
+}
+
+function afficherQuestion(q, trace) {
+  const boutons = q.options.length
+    ? `<div class="choix">${q.options.map((o, k) => `<button type="button" class="bouton" data-rep="${esc(o.valeur)}" data-txt="${esc(o.texte)}">${/\(A ou B\)/.test(q.invite) ? `${'AB'[k] || ''} · ` : ''}${esc(o.texte)}</button>`).join('')}</div>`
+    : `<form class="libre" id="libre"><input id="reponse-libre" type="${typeChamp(q.invite)}" aria-label="${esc(q.invite)}" autocomplete="off"><button class="bouton plein">Valider</button></form>`;
+  $('question').innerHTML = trace + `<div class="question"><h2>L'assistant a besoin de vous</h2>
+    ${q.contexte ? `<p>${esc(q.contexte)}</p>` : ''}<p><strong>${esc(q.invite.replace(/\s*:\s*$/, ''))}</strong></p>${boutons}</div>`;
+  $('resultat').innerHTML = '';
+  const champ = $('reponse-libre');
+  annoncer("L'assistant a besoin de vous : " + q.invite.replace(/\s*:\s*$/, ''));
+  if (!champ) $('question').querySelector('h2').tabIndex = -1, $('question').querySelector('h2').focus({preventScroll: true});
+  if (champ) {
+    champ.focus();
+    $('libre').addEventListener('submit', ev => { ev.preventDefault(); repondre(champ.value, champ.value); });
+  }
+}
+
+$('question').addEventListener('click', ev => {
+  if (ev.target.id === 'refaire') { reponses = []; historique = []; reponsesConnues = {}; lancer(); return; }
+  const b = ev.target.closest('[data-rep]');
+  if (b) repondre(b.dataset.rep, b.dataset.txt);
+});
+let reponsesConnues = {}, reponsesAuto = 0, questionCourante = null;
+const cleQuestion = q => `${q.contexte || ''}|${q.invite}`;
+function repondre(valeur, texte) {
+  if (questionCourante) reponsesConnues[cleQuestion(questionCourante)] = {valeur, texte: texte.length > 48 ? texte.slice(0, 46) + '…' : texte};
+  reponses.push(valeur); historique.push(texte.length > 48 ? texte.slice(0, 46) + '…' : texte); lancer(); montrer(); }
+// Sur téléphone, le panneau est sous le formulaire : on y va dès qu'il n'est pas en haut de l'écran.
+function montrer() { const r = $('panneau').getBoundingClientRect(); if (r.top < 0 || r.top > (innerWidth <= 900 ? 120 : innerHeight - 80)) $('panneau').scrollIntoView({block: 'start'}); }
+
+let dernieresCartes = [];
+function minutesDe(t) { const h = /(\d+)\s*h/.exec(t), m = /(\d+)\s*min/.exec(t); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); }
+function tableauComparaison(liste) {
+  if (liste.length < 2) return '';
+  const lignes = [
+    ['Temps de trajet', c => c.temps, c => minutesDe(c.temps)],
+    ['Vols', c => c.modes.avion || 0, c => c.modes.avion || 0],
+    ['Trajets en voiture', c => c.modes.voiture || 0, null],
+    ['Trains, bus, bateaux', c => ['train', 'train de nuit', 'bus', 'bus de nuit', 'bateau'].reduce((a, m) => a + (c.modes[m] || 0), 0), null],
+    ['Nuits à trouver en route', c => c.nuits_a_trouver, c => c.nuits_a_trouver],
+    ['Fin du voyage', c => c.fin, null]
+  ];
+  const cellule = (l, c) => {
+    if (!l[2]) return `<td>${esc(l[1](c))}</td>`;
+    const meilleur = Math.min(...liste.map(l[2]));
+    return `<td${l[2](c) === meilleur ? ' class="meilleur"' : ''}>${esc(l[1](c))}</td>`;
+  };
+  return `<div class="comparaison"><table><thead><tr><th></th>${liste.map(c => `<th>${esc(c.titre)}</th>`).join('')}</tr></thead>
+    <tbody>${lignes.map(l => `<tr><th scope="row">${esc(l[0])}</th>${liste.map(c => cellule(l, c)).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="petit">En vert : le meilleur chiffre de la ligne.</p>`;
+}
+function afficherCartes(liste, departChoisi) {
+  dernieresCartes = liste;
+  voitureCarte = false; majConduite();
+  $('question').innerHTML = '';
+  $('resultat').innerHTML = `<h2 style="font-size:26px;margin-bottom:.3rem">Itinéraires proposés</h2>
+    ${departChoisi ? `<p class="reprise">Départ choisi : <strong>${esc(departChoisi)}</strong>, la ville qui donne le voyage le plus rapide. Vos nuits à ${esc(departChoisi)} sont placées à la fin du voyage.</p>` : ''}
+    <p class="petit">Choisissez celui qui vous convient : vous pourrez ensuite ajouter vos hôtels.</p>
+    ${tableauComparaison(liste)}
+    <div class="cartes">${liste.map(c => `<button type="button" class="carte" data-carte="${esc(c.scenario)}">
+      <strong>${esc(c.titre)}</strong>
+      <span class="carte-ordre">${esc(c.ordre)}</span>
+      <span class="carte-chiffres"><b>${esc(c.temps)}</b> de trajet · fin ${esc(c.fin)}</span>
+      <span class="petit">${Object.entries(c.modes).map(([m, n]) => esc(m === 'voiture' ? nomMode('vehicule') : m) + ' ×' + n).join(', ')}</span>
+      ${c.nuits_a_trouver ? `<span class="petit">${c.nuits_a_trouver} nuit(s) à trouver en route</span>` : ''}
+      ${c.trop_longs ? `<span class="petit alerte-texte">${c.trop_longs} trajet(s) trop long(s) en voiture : une étape vous sera proposée</span>` : ''}
+    </button>`).join('')}</div>`;
+}
+function formulaireBillets(r) {
+  if (!r.billets.length) return '';
+  const date = d => d ? d.split('-').reverse().join('/') : '';
+  return `<section class="hotels"><h3>Mes billets</h3>
+    <p class="petit">Tant qu'un billet n'est pas pris, l'horaire est estimé. Enregistrez vos billets au fur et à mesure : l'itinéraire se cale sur leurs horaires et vos rappels aussi.</p>
+    <form id="form-billets">${r.billets.map(t => {
+      const ok = t.statut === 'billet réservé';
+      return `<div class="hotel" data-cle="${esc(t.cle)}">
+      <strong>${esc(t.de)} → ${esc(t.vers)} · ${esc(t.mode)} · ${esc(date(t.date))} <span class="statut${ok ? ' ok' : ''}">${esc(t.statut)}</span></strong>
+      ${!ok && t.recherche ? `<p class="lien-hotel"><a href="${esc(t.recherche)}" target="_blank" rel="noopener">Chercher ce trajet ↗</a> · prévu vers ${esc(t.depart)}</p>` : ''}
+      <div class="grille">
+        <label>Départ<input name="depart" type="time" value="${ok ? esc(t.depart) : ''}"></label>
+        <label>Arrivée<input name="arrivee" type="time" value="${ok ? esc(t.arrivee) : ''}"></label>
+        <label>Date du billet<input name="date" type="date" value="${esc(t.date)}"></label>
+      </div></div>`;
+    }).join('')}
+      <div id="billets-erreurs"></div>
+      <button class="bouton plein">Enregistrer mes billets</button>
+    </form></section>`;
+}
+function formulaireHotels(r) {
+  if (!r.villes_hotel.length) return '';
+  return `<section class="hotels"><h3>Vos hôtels</h3>
+    <p class="petit">Facultatif. Sans hôtel, l'assistant compte avec des horaires habituels (check-in 15:00–22:00, check-out 11:00). L'ordre de l'itinéraire ne change plus.</p>
+    <form id="form-hotels">${r.villes_hotel.map((h, i) => `<div class="hotel" data-ville="${esc(h.ville)}">
+      <strong>${esc(h.ville)} · ${h.nuits} nuit${h.nuits > 1 ? 's' : ''}${h.arrivee ? ` · du ${esc(h.arrivee.split('-').reverse().join('/'))} au ${esc(h.depart.split('-').reverse().join('/'))}` : ''}</strong>
+      ${h.arrivee && !h.hotel ? `<p class="lien-hotel"><a href="https://www.booking.com/searchresults.fr.html?ss=${encodeURIComponent(h.ville)}&checkin=${h.arrivee}&checkout=${h.depart}&group_adults=2" target="_blank" rel="noopener">Chercher un hôtel à ${esc(h.ville)} pour ces dates ↗</a></p>` : ''}
+      ${h.quartier && !h.hotel ? `<p class="lien-hotel">${esc(h.quartier.texte)}${h.arrivee ? ` <a href="https://www.booking.com/searchresults.fr.html?ss=${encodeURIComponent(h.quartier.recherche)}&checkin=${h.arrivee}&checkout=${h.depart}&group_adults=2" target="_blank" rel="noopener">Chercher dans ce quartier ↗</a>` : ''}</p>` : ''}
+      <div class="grille">
+        <label>Hôtel<input name="hotel" value="${esc(h.hotel)}" placeholder="Nom de l'hôtel"></label>
+        <label>Check-in à partir de<input name="ci_debut" type="time" value="${esc(h.ci_debut)}"></label>
+        <label>Check-in jusqu'à<input name="ci_fin" type="time" value="${esc(h.ci_fin)}"></label>
+        <label>Check-out avant<input name="check_out" type="time" value="${esc(h.check_out)}"></label>
+      </div></div>`).join('')}
+      <label>Si vous arrivez plus de 3 h avant le check-in<select id="h-attente">
+        <option value="demander"${attente === 'demander' ? ' selected' : ''}>me demander</option>
+        <option value="plus tard"${attente === 'plus tard' ? ' selected' : ''}>partir plus tard</option>
+        <option value="plus tôt"${attente === 'plus tôt' ? ' selected' : ''}>arriver plus tôt et visiter</option></select></label>
+      <div id="hotels-erreurs"></div>
+      <button class="bouton plein">${r.hotels ? 'Mettre à jour mes hôtels' : 'Ajouter mes hôtels au programme'}</button>
+    </form></section>`;
+}
+$('resultat').addEventListener('click', ev => {
+  const c = ev.target.closest('[data-carte]');
+  if (c) { carte = c.dataset.carte; voitureCarte = !!(dernieresCartes.find(x => x.scenario === carte) || {}).voiture; majConduite(); reponses = []; historique = []; hotels = null; reponsesItineraire = null; lancer(); montrer(); return; }
+  if (ev.target.id === 'autres-cartes') { carte = null; hotels = null; reponses = []; historique = []; reponsesItineraire = null; lancer(); montrer(); }
+});
+$('resultat').addEventListener('submit', ev => {
+  if (ev.target.id !== 'form-billets') return;
+  ev.preventDefault();
+  billets = {};
+  ev.target.querySelectorAll('[data-cle]').forEach(div => {
+    const champ = n => div.querySelector(`[name=${n}]`).value;
+    if (champ('depart') || champ('arrivee')) billets[div.dataset.cle] = {depart: champ('depart'), arrivee: champ('arrivee'), date: champ('date')};
+  });
+  cibleErreurs = 'billets-erreurs';
+  reponses = reponses.slice(0, reponsesItineraire ?? reponses.length);
+  historique = historique.slice(0, reponses.length);
+  lancer(); montrer();
+});
+$('resultat').addEventListener('submit', ev => {
+  if (ev.target.id !== 'form-hotels') return;
+  ev.preventDefault();
+  hotels = {};
+  ev.target.querySelectorAll('.hotel').forEach(div => {
+    const champ = n => div.querySelector(`[name=${n}]`).value;
+    hotels[div.dataset.ville] = {hotel: champ('hotel'), ci_debut: champ('ci_debut'), ci_fin: champ('ci_fin'), check_out: champ('check_out')};
+  });
+  attente = $('h-attente').value; cibleErreurs = 'hotels-erreurs';
+  reponses = reponses.slice(0, reponsesItineraire ?? reponses.length);    // nouvelles questions d'attente
+  historique = historique.slice(0, reponses.length);
+  lancer(); montrer();
+});
+
+// Agenda : le fichier .ics est proposé par la plateforme (capacité « downloads ») ; sans elle, le bouton reste caché.
+let agendaTexte = null, telechargements = null, dernierResultat = null;
+const promesseTelechargements = (window.claude && window.claude.use) ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+promesseTelechargements.then(d => { telechargements = d; majAgenda(); if ($('imprimable')) $('imprimable').hidden = !d; });
+function majAgenda() { const z = $('agenda-zone'); if (z) z.hidden = !(telechargements && agendaTexte); }
+// Rappels : le fichier agenda contient des alarmes ; on retient ce qui a été exporté pour prévenir d'un changement.
+const CLE_AGENDA = 'mytrip-agenda-v1';
+const agendaExporte = () => { try { return localStorage.getItem(CLE_AGENDA); } catch (err) { return null; } };
+function blocRappels(r) {
+  const deja = agendaExporte(), change = deja && deja !== r.agenda, aJour = deja && deja === r.agenda;
+  const liste = r.rappels.slice(0, 6).map(x => `<li><strong>${esc(x.moment)}</strong> : ${esc(x.texte)}</li>`).join('');
+  return `<section class="rappels" id="agenda-zone" hidden><h3>${aJour ? 'Vos rappels sont activés' : 'Activer mes rappels'}</h3>
+    ${change ? '<p class="alerte">Votre itinéraire a changé depuis l\'activation de vos rappels : mettez-les à jour.</p>' : ''}
+    <p class="petit">${r.rappels.length} rappel${r.rappels.length > 1 ? 's' : ''} : la veille de chaque train, bus, bateau ou vol, avant le check-out et 30 min avant chaque départ. Votre téléphone les affiche comme des notifications, même sans internet.</p>
+    <ul>${liste}${r.rappels.length > 6 ? `<li>… et ${r.rappels.length - 6} autre(s)</li>` : ''}</ul>
+    <button type="button" class="bouton plein" id="agenda">${change ? 'Mettre à jour mes rappels' : aJour ? 'Télécharger à nouveau' : 'Activer mes rappels'}</button>
+    <span class="petit" id="agenda-etat" role="status"></span>
+    <p class="petit">Ouvrez le fichier sur votre téléphone puis « Ajouter au calendrier » (Google Agenda, Calendrier de l'iPhone, Outlook). Après un changement, supprimez d'abord les anciens événements « My Trip » si votre calendrier les garde en double.</p></section>`;
+}
+$('resultat').addEventListener('click', async ev => {
+  if (ev.target.id !== 'agenda' || !telechargements || !agendaTexte) return;
+  try {
+    await telechargements.save({filename: 'mes-rappels-my-trip.ics', data: agendaTexte});
+    try { localStorage.setItem(CLE_AGENDA, agendaTexte); } catch (err) { /* stockage indisponible */ }
+    $('agenda-etat').textContent = 'Fichier enregistré : ouvrez-le pour ajouter vos rappels à votre calendrier.';
+    ev.target.textContent = 'Télécharger à nouveau';
+    ev.target.closest('.rappels').querySelector('.alerte')?.remove();
+  } catch (err) { $('agenda-etat').textContent = 'Enregistrement annulé.'; }
+});
+
+const ONGLETS = ['Résumé', 'Séjours', 'Programme', 'Détail des trajets'];
+function afficherResultat(r) {
+  const route = r.ordre.map((e, i) => (i ? `<span>${esc(e.mode || nomMode('vehicule'))}${e.statut === 'billet réservé' ? ' ✓' : ''} →</span>` : '') + `<b>${esc(e.ville)}</b>`).join('');
+  const nbReserves = r.billets.filter(t => t.statut === 'billet réservé').length;
+  const n = r.nuits;
+  const aPrevoir = new Set((r.nuits_a_prevoir || []).map(n => n.ville).filter(Boolean));
+  const resume = carteTrajet(r.ordre, aPrevoir) + `<div class="chiffres">
+      <div><strong>${esc(r.temps)}</strong>de trajet au total</div>
+      <div><strong>${esc(n['réservées'])}</strong>nuit${n['réservées'] > 1 ? 's' : ''} à l'hôtel (${esc(n.avec_hotel)} avec un hôtel choisi)</div>
+      <div><strong>${esc(n['à trouver'] + n['supplémentaires'])}</strong>nuit(s) à prévoir en plus</div></div>
+    ${(r.nuits_a_prevoir || []).length ? `<h3>Nuits à prévoir</h3><ul class="points">${r.nuits_a_prevoir.map(x => `<li>${esc(x.jour)} : ${esc(x.texte)}</li>`).join('')}</ul>` : ''}
+    <p>Fin du voyage : <strong>${esc(r.fin)}</strong>.</p>
+    ${r.points.length ? `<h3>À savoir</h3><ul class="points">${r.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : (r.imprevus.length ? '' : '<p>Aucun point d\'attention : toutes les arrivées tombent pendant le check-in.</p>')}
+    ${r.imprevus.map(l => `<p>${esc(l)}</p>`).join('')}`;
+  const sejours = r.sejours.length ? r.sejours.map(s => `<div class="sejour"><strong>${esc(s.ville)}</strong><span>${esc(s.nuits)} nuit${s.nuits > 1 ? 's' : ''}</span><small>du ${esc(s.du)} au ${esc(s.au)} · ${esc(s.hotel)}</small></div>`).join('') : '<p>Aucune nuit à l\'hôtel.</p>';
+  const programme = r.jours.map(j => `<div class="jour"><h3>${esc(j.titre)}</h3>
+      ${j.evenements.map(e => `<div class="ev"><time>${esc(e.heure)}</time><span>${esc(e.texte)}</span></div>`).join('')}
+      ${j.nuit ? `<div class="nuit${j.nuit.type === 'à trouver' ? ' alerte' : ''}">Nuit : ${esc(j.nuit.texte)}</div>` : ''}</div>`).join('');
+  const details = r.details.map(d => `<pre class="detail">${esc(d)}</pre>`).join('');
+  const contenus = [resume, sejours, programme, details];
+  $('resultat').innerHTML = `<h2 style="font-size:26px;margin-bottom:.6rem">Votre itinéraire</h2>
+    <p class="petit"><button type="button" class="bouton lien" id="autres-cartes">Voir les autres itinéraires proposés</button></p><div class="route">${route}</div>
+    ${r.billets.length ? `<p class="petit">Billets : ${nbReserves} réservé${nbReserves > 1 ? 's' : ''} sur ${r.billets.length} trajet${r.billets.length > 1 ? 's' : ''} en train, bus, avion ou bateau${nbReserves < r.billets.length ? ' — les autres horaires sont estimés tant que le billet n\'est pas enregistré' : ''}. ✓ = billet réservé.</p>` : ''}
+    <div class="onglets" role="tablist">${ONGLETS.map((t, i) => `<button type="button" role="tab" id="t${i}" aria-controls="o${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${t}</button>`).join('')}</div>
+    ${contenus.map((c, i) => `<div role="tabpanel" id="o${i}" aria-labelledby="t${i}"${i ? ' hidden' : ''}>${c}</div>`).join('')}
+    ${r.agenda ? blocRappels(r) : ''}
+    <div class="partage"><button type="button" class="bouton" id="copier">Copier le résumé (à partager)</button>
+      <button type="button" class="bouton" id="imprimable" hidden>Version imprimable (.html)</button>
+      <span class="petit" id="partage-etat" role="status"></span></div><div id="partage-texte"></div>
+    ${formulaireBillets(r)}
+    ${formulaireHotels(r)}`;
+  agendaTexte = r.agenda || null; majAgenda();
+  dernierResultat = r; $('imprimable').hidden = !telechargements;
+}
+$('resultat').addEventListener('click', ev => {
+  const t = ev.target.closest('[role=tab]');
+  if (!t) return;
+  const k = t.id.slice(1);
+  $('resultat').querySelectorAll('[role=tab]').forEach(b => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; });
+  $('resultat').querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== 'o' + k);
+});
+$('resultat').addEventListener('keydown', ev => {          // flèches gauche / droite entre les onglets
+  const t = ev.target.closest('[role=tab]');
+  if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
+  const tous = [...$('resultat').querySelectorAll('[role=tab]')], i = tous.indexOf(t);
+  const k = ev.key === 'Home' ? 0 : ev.key === 'End' ? tous.length - 1 : (i + (ev.key === 'ArrowRight' ? 1 : tous.length - 1)) % tous.length;
+  ev.preventDefault(); tous[k].click(); tous[k].focus();
+});
+
+$('formulaire').addEventListener('submit', ev => {
+  ev.preventDefault(); reponses = []; historique = []; carte = null; hotels = null; billets = null; reponsesItineraire = null; lancer(); montrer();
+});
+
+function remplirFormulaire() {
+  $('p-vehicule').innerHTML = infos.vehicules.map(v => `<option>${esc(v)}</option>`).join('');
+  // Le pays se tape comme une ville : la liste se réduit à chaque lettre.
+  $('gouts').innerHTML = Object.entries(infos.gouts).map(([cle, nom]) =>
+    `<label class="gout"><input type="checkbox" value="${esc(cle)}"> ${esc(nom)}</label>`).join('');
+  dessinerEtapes();
+  majFin();
+}
+
+// ---- Accueil : la situation du voyageur règle le formulaire ----
+const PROFILS = {
+  '1': "J'ai mon itinéraire et mes hôtels", '2': "Je sais seulement dans quel pays aller",
+  '3': "Je sais quelles villes visiter", '4': "J'ai mon itinéraire, pas encore les hôtels"
+};
+function choisirProfil(p, focus = true) {
+  profil = p; propositionFaite = false;
+  $('accueil').hidden = true; $('formulaire').hidden = false; $('panneau').hidden = false;
+  $('profil-titre').textContent = PROFILS[p];
+  $('ordre-fixe').checked = p === '1' || p === '4';
+  $('bloc-pays').hidden = p !== '2';
+  $('bloc-etapes').hidden = p === '2';
+  $('auto-label').hidden = p !== '3'; $('depart-auto').checked = false; $('depart-ville').disabled = false;
+  $('pays-liste').hidden = true; infosVilles = {};
+  $('depart-ville').value = '';
+  $('fin').value = 'boucle'; finTransport = ''; finBillet = {};
+  etapes = p === '2' ? [] : [etapeVide()];
+  dessinerEtapes(); majFin(); perime();
+  $('resultat').innerHTML = `<div class="vide">${p === '2' ? 'Choisissez le pays et le nombre de nuits : l\'assistant propose les villes.'
+    : 'Remplissez votre départ et vos étapes, puis cliquez sur « Proposer des itinéraires ».'}</div>`;
+  $('formulaire').scrollIntoView({block: 'start'});
+  if (focus) { focusSansListe = true; (p === '2' ? $('pays') : $('depart-ville')).focus({preventScroll: true}); }   // le clavier suit
+}
+document.querySelectorAll('[data-profil]').forEach(b => b.addEventListener('click', () => choisirProfil(b.dataset.profil)));
+$('changer-profil').addEventListener('click', () => {
+  profil = null; sauver();
+  $('accueil').hidden = false; $('formulaire').hidden = true; $('panneau').hidden = true;
+  $('question').innerHTML = ''; $('resultat').innerHTML = '<div class="vide">Le résultat apparaîtra ici.</div>';
+});
+
+// ---- Profil 2 : le pays et les nuits suffisent ----
+let infosVilles = {};   // ville proposée → {raison, meteo}
+const goutsCoches = () => [...document.querySelectorAll('#gouts input:checked')].map(c => c.value);
+const moisDepart = () => Number(($('depart-date').value || '').split('-')[1] || 0);
+function majListePays() {
+  const liste = $('pays-liste');
+  const villes = etapes.filter(e => villeExacte(e.ville) && villeExacte(e.ville) !== villeDepart());
+  liste.hidden = profil !== '2' || !propositionFaite || !villes.length;
+  liste.innerHTML = villes.map(e => {
+    const v = villeExacte(e.ville), x = infosVilles[v] || {};
+    return `<li><b>${esc(v)}</b><span>${esc(e.nuits)} nuit${Number(e.nuits) > 1 ? 's' : ''}</span>
+      ${x.raison ? `<span class="petit">${esc(x.raison)}</span>` : ''}
+      ${x.meteo ? `<span class="petit meteo">${esc(x.meteo)}</span>` : ''}
+      <button type="button" class="bouton lien" data-remplacer="${esc(v)}">Remplacer</button></li>`;
+  }).join('');
+}
+$('pays-liste').addEventListener('click', ev => {
+  const ville = ev.target.dataset.remplacer;
+  if (!ville || !calculer) return;
+  const r = JSON.parse(calculer(JSON.stringify({remplacer: {pays: paysExact($('pays').value) || $('pays').value, ville, gouts: goutsCoches(), mois: moisDepart(),
+    villes: etapes.map(e => villeExacte(e.ville)).filter(Boolean)}})));
+  if (r.etat === 'erreurs') { $('pays-aide').textContent = r.erreurs.join(' '); return; }
+  const e = etapes.find(x => villeExacte(x.ville) === ville);
+  e.ville = r.ville; e.transport = ''; infosVilles[r.ville] = {raison: r.raison, meteo: r.meteo};
+  $('pays-aide').textContent = `${ville} remplacée par ${r.ville} (mêmes nuits). L'ordre sera recalculé.`;
+  dessinerEtapes(); perime();
+});
+$('proposer-villes').addEventListener('click', () => {
+  if (!calculer) { $('pays-aide').textContent = 'Le moteur Python se charge encore : réessayez dans un instant.'; return; }
+  const r = JSON.parse(calculer(JSON.stringify({proposer: {pays: paysExact($('pays').value) || $('pays').value, nuits: Number($('pays-nuits').value),
+                                                          rythme: $('pays-rythme').value, gouts: goutsCoches(), mois: moisDepart()}})));
+  if (r.etat === 'erreurs') { $('pays-aide').textContent = r.erreurs.join(' '); return; }
+  infosVilles = Object.fromEntries(r.villes.map(v => [v.ville, {raison: v.raison, meteo: v.meteo}]));
+  $('depart-ville').value = r.ville_depart;
+  $('fin').value = 'boucle';
+  etapes = r.villes.map(v => etapeVide(v.ville, v.nuits));
+  propositionFaite = true;
+  $('bloc-etapes').hidden = false;
+  $('pays-aide').textContent = `Proposition : arrivée et retour à ${r.ville_depart}, ${r.villes.length} ville${r.villes.length > 1 ? 's' : ''}`
+    + (r.mois ? ` (météo de ${r.mois}, d'après votre date de départ)` : '') + '. Remplacez une ville si elle ne vous plaît pas, '
+    + 'puis cliquez sur « Proposer des itinéraires ».' + (r.remarques || []).map(x => ' ' + x).join('');
+  dessinerEtapes(); majFin(); perime();
+});
+
+// ---- Profil 3 : « peu importe » le départ ----
+$('depart-auto').addEventListener('change', () => {
+  $('depart-ville').disabled = $('depart-auto').checked;
+  if ($('depart-auto').checked) $('depart-ville').value = '';
+  majTrajets(); perime();
+});
+function appliquerDepartChoisi(ville) {
+  $('depart-auto').checked = false; $('depart-ville').disabled = false; $('depart-ville').value = ville;
+  const k = etapes.findIndex(e => villeExacte(e.ville) === ville);
+  if (k >= 0) { const [e] = etapes.splice(k, 1); etapes.push({...e, transport: ''}); }
+  $('fin').value = 'boucle';
+  dessinerEtapes(); majFin();
+}
+
+// ---- Partager et imprimer ----
+function texteResume(r) {
+  const l = ['My Trip — ' + r.ordre.map(e => e.ville).join(' → '), `Trajets : ${r.temps} · fin : ${r.fin}`, ''];
+  if (r.sejours.length) { l.push('Séjours :'); r.sejours.forEach(s => l.push(`- ${s.ville} : ${s.nuits} nuit(s), du ${s.du} au ${s.au} · ${s.hotel}`)); l.push(''); }
+  l.push('Programme :');
+  r.jours.forEach(j => {
+    l.push(j.titre);
+    j.evenements.forEach(e => l.push(`  ${e.heure ? e.heure + '  ' : ''}${e.texte}`));
+    if (j.nuit) l.push(`  Nuit : ${j.nuit.texte}`);
+  });
+  if (r.points.length) { l.push('', 'À savoir :'); r.points.forEach(p => l.push('- ' + p)); }
+  return l.join('\n');
+}
+function pageImprimable(r) {
+  const corps = r.jours.map(j => `<h3>${esc(j.titre)}</h3><table>${j.evenements.map(e => `<tr><td>${esc(e.heure)}</td><td>${esc(e.texte)}</td></tr>`).join('')}</table>
+    ${j.nuit ? `<p><em>Nuit : ${esc(j.nuit.texte)}</em></p>` : ''}`).join('');
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Mon voyage — My Trip</title><style>
+    body{font:14px/1.5 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#14202a}h1{margin:0}h3{margin:1.2rem 0 .3rem;border-bottom:2px solid #0f6b6f}
+    td{padding:.15rem .6rem .15rem 0;vertical-align:top}td:first-child{color:#5b6870;width:3.5em}@media print{h3{break-after:avoid}}</style></head><body>
+    <h1>Mon voyage</h1><p><strong>${esc(r.ordre.map(e => e.ville).join(' → '))}</strong><br>${esc(r.temps)} de trajet · fin : ${esc(r.fin)}</p>
+    ${r.sejours.length ? `<h3>Séjours</h3><ul>${r.sejours.map(s => `<li>${esc(s.ville)} : ${esc(s.nuits)} nuit(s), du ${esc(s.du)} au ${esc(s.au)} · ${esc(s.hotel)}</li>`).join('')}</ul>` : ''}
+    ${r.points.length ? `<h3>À savoir</h3><ul>${r.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    ${corps}<p style="color:#5b6870;margin-top:2rem">Calculé par My Trip. Imprimez avec Ctrl+P (ou ⌘+P), ou enregistrez en PDF.</p></body></html>`;
+}
+$('resultat').addEventListener('click', async ev => {
+  if (!dernierResultat || !['copier', 'imprimable'].includes(ev.target.id)) return;
+  if (ev.target.id === 'imprimable') {
+    try { await telechargements.save({filename: 'mon-voyage.html', data: pageImprimable(dernierResultat)});
+      $('partage-etat').textContent = 'Fichier enregistré : ouvrez-le puis imprimez-le (ou enregistrez-le en PDF).'; }
+    catch (err) { $('partage-etat').textContent = 'Enregistrement annulé.'; }
+    return;
+  }
+  const texte = texteResume(dernierResultat);
+  try { await navigator.clipboard.writeText(texte); $('partage-etat').textContent = 'Résumé copié : collez-le dans un message.'; }
+  catch (err) {
+    $('partage-texte').innerHTML = '<textarea readonly aria-label="Résumé du voyage"></textarea>';
+    const zone = $('partage-texte').querySelector('textarea'); zone.value = texte; zone.focus(); zone.select();
+    $('partage-etat').textContent = 'Le texte est sélectionné : copiez-le (Ctrl+C ou appui long).';
+  }
+});
+
+// ---- Sauvegarde dans le navigateur : la saisie survit à un rechargement de la page ----
+const CLE = 'mytrip-voyage-v1';
+function etatActuel() {
+  return {profil, etapes, finTransport, finBillet, infosVilles, propositionFaite,
+    champs: Object.fromEntries(['depart-ville', 'depart-date', 'depart-heure', 'fin', 'fin-ville', 'pays', 'pays-nuits', 'pays-rythme',
+      'p-vehicule', 'p-duree', 'p-nuit', 'p-pauses', 'p-pause'].map(id => [id, $(id).value])),
+    cases: {'ordre-fixe': $('ordre-fixe').checked, 'depart-auto': $('depart-auto').checked}, gouts: goutsCoches(),
+    carte, reponses, historique, hotels, billets, attente, reponsesItineraire,
+    cartes: !!$('resultat').querySelector('.cartes')};
+}
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etatActuel())); } catch (err) { /* stockage indisponible */ } }
+let attenteSauvegarde = null;
+document.addEventListener('input', () => { clearTimeout(attenteSauvegarde); attenteSauvegarde = setTimeout(sauver, 400); });
+document.addEventListener('change', () => { clearTimeout(attenteSauvegarde); attenteSauvegarde = setTimeout(sauver, 400); });
+let aRelancer = false;
+function reprendre() {
+  let e = null;
+  try { e = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (err) { e = null; }
+  if (!e || !e.profil || !PROFILS[e.profil]) return;
+  choisirProfil(e.profil, false);   // sans focus : un champ quitté plus tard périmerait le voyage repris
+  for (const [id, v] of Object.entries(e.champs || {})) if ($(id) && v !== undefined) $(id).value = v;
+  for (const [id, v] of Object.entries(e.cases || {})) if ($(id)) $(id).checked = v;
+  $('depart-ville').disabled = $('depart-auto').checked && !$('auto-label').hidden;
+  document.querySelectorAll('#gouts input').forEach(c => { c.checked = (e.gouts || []).includes(c.value); });
+  etapes = e.etapes || []; finTransport = e.finTransport || ''; finBillet = e.finBillet || {};
+  infosVilles = e.infosVilles || {}; propositionFaite = !!e.propositionFaite;
+  if (profil === '2' && etapes.length) $('bloc-etapes').hidden = false;
+  dessinerEtapes(); majFin();
+  ({carte, hotels} = e); billets = e.billets || null; reponses = e.reponses || []; historique = e.historique || [];
+  attente = e.attente || 'demander'; reponsesItineraire = e.reponsesItineraire ?? null;
+  aRelancer = !!(carte || e.cartes);
+  $('resultat').innerHTML = `<p class="reprise">Votre voyage a été repris là où vous l'aviez laissé.${aRelancer ? ' Le calcul reprend dès que le moteur est chargé.' : ''}
+    <button type="button" class="bouton lien" id="oublier">Repartir de zéro</button></p>`;
+}
+$('resultat').addEventListener('click', ev => {
+  if (ev.target.id !== 'oublier') return;
+  try { localStorage.removeItem(CLE); } catch (err) { /* rien */ }
+  location.reload();
+});
+
+// ---- Outils des étapes : répartir les nuits, exemple, tout effacer ----
+function repartirNuits(villes, total) {
+  const poids = villes.map(v => (infos.nuits_conseillees || {})[v] || 2);
+  total = Math.max(total, villes.length);
+  const somme = poids.reduce((a, b) => a + b, 0);
+  const parts = poids.map(p => p / somme * total);
+  const nuits = parts.map(p => Math.max(1, Math.floor(p)));
+  while (nuits.reduce((a, b) => a + b, 0) > total) {
+    let k = 0; nuits.forEach((n, i) => { if (n - parts[i] > nuits[k] - parts[k]) k = i; }); nuits[k]--;
+  }
+  const ordre = parts.map((p, i) => i).sort((a, b) => (parts[b] - nuits[b]) - (parts[a] - nuits[a]));
+  for (const i of ordre.slice(0, total - nuits.reduce((a, b) => a + b, 0))) nuits[i]++;
+  return nuits;
+}
+$('repartir').addEventListener('click', () => {
+  const avecNuits = etapes.filter(e => Number(e.nuits) > 0 && villeExacte(e.ville));
+  const total = Number($('total-nuits').value);
+  $('repartir-aide').textContent = !total ? 'Indiquez d\'abord le nombre de nuits au total.'
+    : !avecNuits.length ? 'Ajoutez d\'abord des étapes avec des nuits.' : '';
+  if (!avecNuits.length || !total) { (!total ? $('total-nuits') : $('ajouter')).focus(); return; }
+  repartirNuits(avecNuits.map(e => villeExacte(e.ville)), total).forEach((n, i) => { avecNuits[i].nuits = n; });
+  dessinerEtapes(); perime();
+});
+$('exemple').addEventListener('click', () => {
+  $('depart-ville').value = 'Malacca';
+  etapes = EXEMPLE.map(e => ({...etapeVide(e.ville, e.nuits), visite: e.visite,
+    ...(profil === '1' && e.hotel ? {hotel: e.hotel, ci_debut: e.ci_debut, ci_fin: e.ci_fin, check_out: e.check_out} : {})}));
+  dessinerEtapes(); majFin(); perime();
+});
+$('vider').addEventListener('click', () => {
+  $('depart-ville').value = ''; etapes = profil === '2' ? [] : [etapeVide()]; finTransport = ''; finBillet = {};
+  infosVilles = {}; propositionFaite = false; $('fin-ville').value = ''; $('total-nuits').value = '';
+  $('pays').value = ''; document.querySelectorAll('#gouts input').forEach(c => { c.checked = false; });
+  const d = new Date(); d.setDate(d.getDate() + 30);
+  $('depart-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('pays-aide').textContent = "Le voyage part de la grande ville d'arrivée du pays et y revient. Vous pourrez modifier la liste.";
+  dessinerEtapes(); majFin(); perime();
+});
+$('ordre-fixe').addEventListener('change', perime);
+
+// ---- Carte du trajet, dessinée avec les coordonnées des villes (sans service extérieur) ----
+function carteTrajet(ordre, aPrevoir = new Set()) {
+  const pts = ordre.map(e => (infos.coords || {})[e.ville]);
+  if (pts.length < 2 || pts.some(p => !p)) return '';
+  // Une ville très loin des autres (Paris pour un voyage en Asie) ne sert pas au cadrage :
+  // elle est posée au bord de la carte, dans sa direction, avec la mention « loin ».
+  const km = ([la1, lo1], [la2, lo2]) => { const r = Math.PI / 180, h = Math.sin((la2 - la1) * r / 2) ** 2
+    + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+  // centre : la ville (comptée une fois) la plus proche de toutes les autres
+  const uniques = [...new Map(ordre.map((e, i) => [e.ville, pts[i]])).values()];
+  const somme = p => uniques.reduce((t, q) => t + km(p, q), 0);
+  const centre = uniques.reduce((m, p) => (somme(p) < somme(m) ? p : m));
+  let loin = pts.map(p => km(p, centre) > 3000);
+  if (loin.filter(x => !x).length < 2) loin = pts.map(() => false);
+  const proches = pts.filter((p, i) => !loin[i]);
+  const latMoy = proches.reduce((a, p) => a + p[0], 0) / proches.length * Math.PI / 180;
+  const xyTous = pts.map(([lat, lon]) => [lon * Math.cos(latMoy), -lat]);
+  const xy = xyTous.filter((p, i) => !loin[i]);
+  const xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const etroit = innerWidth < 600, L = etroit ? 360 : 600, H = etroit ? 300 : 340, marge = etroit ? 30 : 40;
+  const echelle = Math.min((L - 2 * marge) / Math.max(x1 - x0, 0.01), (H - 2 * marge) / Math.max(y1 - y0, 0.01));
+  const P = ([x, y]) => [marge + (x - x0) * echelle + ((L - 2 * marge) - (x1 - x0) * echelle) / 2,
+                         marge + (y - y0) * echelle + ((H - 2 * marge) - (y1 - y0) * echelle) / 2];
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, [pcx, pcy] = P([cx, cy]);
+  const pos = xyTous.map((p, i) => {
+    if (!loin[i]) return P(p);
+    const dx = p[0] - cx, dy = p[1] - cy, n = Math.hypot(dx, dy) || 1;     // au bord, dans la bonne direction
+    const t = Math.min((L / 2 - 14) / Math.abs(dx / n || 1e-9), (H / 2 - 14) / Math.abs(dy / n || 1e-9));
+    return [pcx + dx / n * t, pcy + dy / n * t];
+  });
+  const traits = {avion: '2 6', train: '10 5', 'train de nuit': '10 5', bus: '4 4', 'bus de nuit': '4 4', bateau: '1 5'};
+  const segments = ordre.slice(1).map((e, i) => {
+    const [a, b] = [pos[i], pos[i + 1]];
+    return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"
+      stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"${traits[(e.mode || '').split(' + ')[0]] ? ` stroke-dasharray="${traits[(e.mode || '').split(' + ')[0]]}"` : ''}><title>${esc(ordre[i].ville)} → ${esc(e.ville)} : ${esc(e.mode || nomMode('vehicule'))}</title></line>`;
+  }).join('');
+  const vues = new Set(), places = [];
+  const points = ordre.map((e, i) => {
+    if (vues.has(e.ville)) return '';
+    vues.add(e.ville);
+    const [x, y] = pos[i];
+    // Une ville proche déjà nommée : l'étiquette passe de l'autre côté (et un peu plus bas).
+    const voisine = places.some(([px, py]) => Math.abs(px - x) < (etroit ? 70 : 90) && Math.abs(py - y) < 16);
+    places.push([x, y]);
+    const bordDroit = x > L - (etroit ? 80 : 110);   // près du bord droit : le nom part vers la gauche
+    const [tx, ty, ancre] = voisine || bordDroit ? [x - 9, voisine ? y + 14 : y + 4, 'end'] : [x + 9, y + 4, 'start'];
+    const alerte = aPrevoir.has(e.ville);
+    const nom = loin[i] ? `${e.ville} (loin)` : e.ville;
+    const [tx2, ancre2] = loin[i] ? [x < L / 2 ? x + 9 : x - 9, x < L / 2 ? 'start' : 'end'] : [tx, ancre];
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${alerte ? 7.5 : 5.5}" fill="${alerte ? 'var(--acc)' : 'var(--ink)'}"><title>${alerte ? esc(e.ville) + ' : nuit à prévoir' : esc(e.ville)}</title></circle>
+      <text x="${tx2.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ancre2}">${esc(nom)}</text>`;
+  }).join('');
+  return `<svg class="carte-trajet" viewBox="0 0 ${L} ${H}" role="img" aria-label="Carte du trajet">${segments}${points}</svg>
+    <p class="petit">Trait plein : voiture · tirets longs : train · tirets courts : bus · pointillés : avion ou bateau.${aPrevoir.size ? ' Point orange : une nuit à prévoir dans cette ville.' : ''}${loin.some(x => x) ? ' « (loin) » : ville hors du cadre, placée au bord dans sa direction.' : ''}</p>`;
+}
+
+async function demarrer() {
+  $('nb-villes').textContent = `${Object.values(infos.zones).flat().length} villes dans ${Object.keys(infos.zones).length} pays.`;
+  const auj = new Date(); $('depart-date').min = `${auj.getFullYear()}-${String(auj.getMonth() + 1).padStart(2, '0')}-${String(auj.getDate()).padStart(2, '0')}`;
+  const d = new Date(); d.setDate(d.getDate() + 30);
+  $('depart-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  remplirFormulaire();
+  $('resultat').innerHTML = '<div class="vide">Vous pouvez remplir le formulaire pendant le chargement du moteur Python.</div>';
+  reprendre();
+  // Suivi du téléchargement : on affiche chaque fichier demandé, et celui qui bloque.
+  let enCours = 'pyodide.js';
+  const vraiFetch = window.fetch.bind(window);
+  window.fetch = (adresse, ...suite) => {
+    const nom = String(adresse.url || adresse).split('/').pop().split('?')[0];
+    enCours = nom; statut('Téléchargement : ' + nom + '…');
+    return vraiFetch(adresse, ...suite).then(rep => { if (!rep.ok) throw new Error(nom + ' : erreur ' + rep.status); return rep; });
+  };
+  const lent = setTimeout(() => statut('Chargement toujours en cours, bloqué sur ' + enCours + ' : rechargez la page ; si cela continue, envoyez ce message.'), 60000);
+  try {
+    if (typeof loadPyodide !== 'function') throw new Error('téléchargement impossible');
+    statut('Chargement du moteur Python (environ 10 Mo, une seule fois)…');
+    py = await loadPyodide();
+    statut('Chargement de l\'assistant…');
+    const rep = await fetch('paquet_roadtrip.json');
+    const paquet = await rep.json();
+    for (const [chemin, texte] of Object.entries(paquet.fichiers)) {
+      const complet = '/home/pyodide/' + chemin;              // chemins absolus dans le disque virtuel
+      py.FS.mkdirTree(complet.split('/').slice(0, -1).join('/'));
+      py.FS.writeFile(complet, texte);
+    }
+    py.runPython('import sys; sys.path.insert(0, "/home/pyodide"); import roadtrip.web');
+    calculer = py.runPython('roadtrip.web.calculer');
+  } catch (err) {
+    clearTimeout(lent);
+    statut('Le moteur Python n\'a pas pu se charger (' + err.message + '). Rechargez la page ; sinon, utilisez la version terminal.');
+    $('resultat').innerHTML = '<div class="erreurs">Le calcul est impossible tant que le moteur Python n\'est pas chargé.</div>';
+    return;
+  }
+  clearTimeout(lent);
+  $('calculer').disabled = false;
+  statut(`Prêt · ${Object.values(infos.zones).flat().length} villes dans ${Object.keys(infos.zones).length} pays`, true);
+  majTrajets(); majFin();
+  if (aRelancer) { aRelancer = false; lancer(); }
+}
+demarrer();
+}
+</script>
+</body>
+</html>

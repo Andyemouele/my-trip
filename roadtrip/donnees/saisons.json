@@ -1,0 +1,427 @@
+{
+  "description": "Saisons des pluies et hivers froids, par pays puis par ville quand la région diffère. Indicatif (avis éditorial d'après les guides de voyage) : mois 1 = janvier.",
+  "pays": {
+    "Thaïlande": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Cambodge": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Laos": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Vietnam": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Malaisie": {
+      "pluie": [
+        10,
+        11
+      ]
+    },
+    "Singapour": {
+      "pluie": [
+        11,
+        12,
+        1
+      ]
+    },
+    "Indonésie": {
+      "pluie": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ]
+    },
+    "Philippines": {
+      "pluie": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Japon": {
+      "pluie": [
+        6,
+        7
+      ],
+      "froid": [
+        1,
+        2
+      ]
+    },
+    "Corée du Sud": {
+      "pluie": [
+        7
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Taïwan": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Chine": {
+      "pluie": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "villes": {
+    "Koh Samui": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Koh Phangan": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Koh Tao": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Surat Thani": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Hat Yai": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Hanoï": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Ha Long": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Ninh Binh": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Sapa": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Hué": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Da Nang": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Hoi An": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Nha Trang": {
+      "pluie": [
+        10,
+        11,
+        12
+      ]
+    },
+    "Sapporo": {
+      "pluie": [],
+      "froid": [
+        12,
+        1,
+        2,
+        3
+      ]
+    },
+    "Takayama": {
+      "pluie": [
+        6,
+        7
+      ],
+      "froid": [
+        12,
+        1,
+        2,
+        3
+      ]
+    },
+    "Nikko": {
+      "pluie": [
+        6,
+        7
+      ],
+      "froid": [
+        12,
+        1,
+        2,
+        3
+      ]
+    },
+    "Pékin": {
+      "pluie": [
+        7,
+        8
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Xi'an": {
+      "pluie": [
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Guilin": {
+      "pluie": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "Canton": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Hong Kong": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Zhangjiajie": {
+      "pluie": [
+        5,
+        6,
+        7
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Ha Giang": {
+      "pluie": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Phong Nha": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Perhentian": {
+      "pluie": [
+        11,
+        12,
+        1,
+        2
+      ]
+    },
+    "Tioman": {
+      "pluie": [
+        11,
+        12,
+        1,
+        2
+      ]
+    },
+    "Kota Kinabalu": {
+      "pluie": [
+        10,
+        11,
+        12,
+        1
+      ]
+    },
+    "Kuching": {
+      "pluie": [
+        11,
+        12,
+        1,
+        2
+      ]
+    },
+    "Medan": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Lac Toba": {
+      "pluie": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Okinawa": {
+      "pluie": [
+        5,
+        6
+      ]
+    },
+    "Kawaguchiko": {
+      "pluie": [
+        6,
+        7
+      ],
+      "froid": [
+        12,
+        1,
+        2
+      ]
+    },
+    "Yangshuo": {
+      "pluie": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  }
+}

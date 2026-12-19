@@ -1,0 +1,155 @@
+{
+ "description": "Excursions d'une journée (visitées depuis une ville où l'on dort) et destinations hors du champ du projet (France, Asie du Sud-Est et de l'Est).",
+ "excursions": {
+  "jiufen": {
+   "nom": "Jiufen",
+   "depuis": "Taipei",
+   "trajet": "1 h en bus"
+  },
+  "kamakura": {
+   "nom": "Kamakura",
+   "depuis": "Tokyo",
+   "trajet": "1 h en train"
+  },
+  "miyajima": {
+   "nom": "Miyajima",
+   "depuis": "Hiroshima",
+   "trajet": "1 h en train et en ferry"
+  },
+  "himeji": {
+   "nom": "Himeji",
+   "depuis": "Osaka",
+   "trajet": "1 h en train"
+  },
+  "kobe": {
+   "nom": "Kobe",
+   "depuis": "Osaka",
+   "trajet": "30 min en train"
+  },
+  "shirakawa-go": {
+   "nom": "Shirakawa-go",
+   "depuis": "Takayama",
+   "trajet": "1 h en bus"
+  },
+  "shirakawago": {
+   "nom": "Shirakawa-go",
+   "depuis": "Takayama",
+   "trajet": "1 h en bus"
+  },
+  "bromo": {
+   "nom": "le mont Bromo",
+   "depuis": "Malang",
+   "trajet": "excursion de nuit pour le lever du soleil, environ 3 h de route"
+  },
+  "macao": {
+   "nom": "Macao",
+   "depuis": "Hong Kong",
+   "trajet": "1 h en ferry"
+  },
+  "macau": {
+   "nom": "Macao",
+   "depuis": "Hong Kong",
+   "trajet": "1 h en ferry"
+  },
+  "shenzhen": {
+   "nom": "Shenzhen",
+   "depuis": "Hong Kong",
+   "trajet": "1 h en métro et en train"
+  },
+  "grande muraille": {
+   "nom": "la Grande Muraille",
+   "depuis": "Pékin",
+   "trajet": "1 h 30 en bus"
+  }
+ },
+ "hors_zone": {
+  "inde": "Inde",
+  "delhi": "Inde",
+  "new delhi": "Inde",
+  "mumbai": "Inde",
+  "bombay": "Inde",
+  "jaipur": "Inde",
+  "agra": "Inde",
+  "goa": "Inde",
+  "varanasi": "Inde",
+  "benares": "Inde",
+  "kerala": "Inde",
+  "calcutta": "Inde",
+  "kolkata": "Inde",
+  "udaipur": "Inde",
+  "rishikesh": "Inde",
+  "nepal": "Népal",
+  "katmandou": "Népal",
+  "kathmandu": "Népal",
+  "pokhara": "Népal",
+  "sri lanka": "Sri Lanka",
+  "colombo": "Sri Lanka",
+  "kandy": "Sri Lanka",
+  "ella": "Sri Lanka",
+  "galle": "Sri Lanka",
+  "sigiriya": "Sri Lanka",
+  "maldives": "Maldives",
+  "male": "Maldives",
+  "birmanie": "Birmanie",
+  "myanmar": "Birmanie",
+  "yangon": "Birmanie",
+  "rangoun": "Birmanie",
+  "bagan": "Birmanie",
+  "mandalay": "Birmanie",
+  "lac inle": "Birmanie",
+  "bhoutan": "Bhoutan",
+  "thimphou": "Bhoutan",
+  "mongolie": "Mongolie",
+  "oulan-bator": "Mongolie",
+  "oulan bator": "Mongolie",
+  "dubai": "Émirats arabes unis",
+  "abu dhabi": "Émirats arabes unis",
+  "raja ampat": "Indonésie (régions pas encore couvertes)",
+  "toraja": "Indonésie (régions pas encore couvertes)",
+  "sulawesi": "Indonésie (régions pas encore couvertes)",
+  "papouasie": "Indonésie (régions pas encore couvertes)",
+  "italie": "Italie",
+  "rome": "Italie",
+  "roma": "Italie",
+  "florence": "Italie",
+  "venise": "Italie",
+  "venezia": "Italie",
+  "milan": "Italie",
+  "naples": "Italie",
+  "bologne": "Italie",
+  "espagne": "Espagne",
+  "madrid": "Espagne",
+  "barcelone": "Espagne",
+  "barcelona": "Espagne",
+  "seville": "Espagne",
+  "sevilla": "Espagne",
+  "valence": "Espagne",
+  "grenade": "Espagne",
+  "bilbao": "Espagne",
+  "etats-unis": "États-Unis",
+  "usa": "États-Unis",
+  "los angeles": "États-Unis",
+  "san francisco": "États-Unis",
+  "las vegas": "États-Unis",
+  "new york": "États-Unis",
+  "grand canyon": "États-Unis",
+  "san diego": "États-Unis",
+  "phoenix": "États-Unis",
+  "maroc": "Maroc",
+  "marrakech": "Maroc",
+  "marrakesh": "Maroc",
+  "fes": "Maroc",
+  "fez": "Maroc",
+  "casablanca": "Maroc",
+  "rabat": "Maroc",
+  "chefchaouen": "Maroc",
+  "essaouira": "Maroc",
+  "australie": "Australie",
+  "sydney": "Australie",
+  "melbourne": "Australie",
+  "brisbane": "Australie",
+  "canberra": "Australie",
+  "byron bay": "Australie",
+  "gold coast": "Australie"
+ }
+}

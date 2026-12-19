@@ -1,0 +1,2271 @@
+{
+ "description": "Villes de France et d'Asie : coordonnées du centre-ville (WGS 84), pays, groupe de villes reliées par la route, aéroport (0 aucun, 1 vols intérieurs, 2 grand aéroport). « region » : île ou région connue (Bali, Lombok…), utilisée par la recherche de ville. « popularite » : 1 incontournable, 2 conseillée, 3 autre ; « nuits_conseillees » : séjour habituel (avis éditorial, d'après les guides de voyage courants) ; servent au mode « je connais seulement le pays ». « gouts » : plage, culture, nature, gastronomie, fete, ville, calme, famille (avis éditorial).",
+ "villes": {
+  "Paris": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "ville",
+    "fete",
+    "famille"
+   ]
+  },
+  "Lyon": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "culture",
+    "ville"
+   ]
+  },
+  "Marseille": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "gastronomie",
+    "ville",
+    "culture"
+   ]
+  },
+  "Dijon": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 47.322,
+   "lon": 5.0415,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie",
+    "culture"
+   ]
+  },
+  "Lille": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 50.6292,
+   "lon": 3.0573,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Strasbourg": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.5734,
+   "lon": 7.7521,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "famille"
+   ]
+  },
+  "Bordeaux": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 44.8378,
+   "lon": -0.5792,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "culture",
+    "ville"
+   ]
+  },
+  "Toulouse": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.6047,
+   "lon": 1.4442,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Nantes": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 47.2184,
+   "lon": -1.5536,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "culture",
+    "famille"
+   ]
+  },
+  "Rennes": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.1173,
+   "lon": -1.6778,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville",
+    "fete"
+   ]
+  },
+  "Nice": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.7102,
+   "lon": 7.262,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "ville",
+    "gastronomie",
+    "famille"
+   ]
+  },
+  "Montpellier": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.6108,
+   "lon": 3.8767,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "fete",
+    "plage"
+   ]
+  },
+  "Nîmes": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.8367,
+   "lon": 4.3601,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Avignon": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.9493,
+   "lon": 4.8055,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Aix-en-Provence": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.5297,
+   "lon": 5.4474,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Grenoble": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.1885,
+   "lon": 5.7245,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature",
+    "ville"
+   ]
+  },
+  "Annecy": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.8992,
+   "lon": 6.1294,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme",
+    "famille"
+   ]
+  },
+  "Chamonix": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.9237,
+   "lon": 6.8694,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "famille"
+   ]
+  },
+  "Clermont-Ferrand": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.7772,
+   "lon": 3.087,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Tours": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 47.3941,
+   "lon": 0.6848,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Orléans": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 47.903,
+   "lon": 1.9093,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Reims": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 49.2583,
+   "lon": 4.0317,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Metz": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 49.1193,
+   "lon": 6.1757,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Nancy": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.6921,
+   "lon": 6.1844,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Colmar": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.0794,
+   "lon": 7.3585,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme",
+    "famille"
+   ]
+  },
+  "Rouen": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 49.4432,
+   "lon": 1.0999,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Caen": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 49.1829,
+   "lon": -0.3707,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "plage"
+   ]
+  },
+  "Saint-Malo": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.6493,
+   "lon": -2.0257,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "culture",
+    "famille"
+   ]
+  },
+  "Mont-Saint-Michel": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.6361,
+   "lon": -1.5115,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "famille"
+   ]
+  },
+  "Brest": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 48.3904,
+   "lon": -4.4861,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "Quimper": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 47.996,
+   "lon": -4.1024,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme",
+    "plage"
+   ]
+  },
+  "La Rochelle": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 46.1603,
+   "lon": -1.1511,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "culture",
+    "famille"
+   ]
+  },
+  "Biarritz": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.4832,
+   "lon": -1.5586,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Lourdes": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.0947,
+   "lon": -0.0459,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "nature"
+   ]
+  },
+  "Carcassonne": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.213,
+   "lon": 2.3491,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "famille"
+   ]
+  },
+  "Perpignan": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 42.6887,
+   "lon": 2.8948,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "plage",
+    "culture"
+   ]
+  },
+  "Arles": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.6766,
+   "lon": 4.6278,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Cannes": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 43.5528,
+   "lon": 7.0174,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "fete",
+    "ville"
+   ]
+  },
+  "Limoges": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 45.8336,
+   "lon": 1.2611,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Sarlat-la-Canéda": {
+   "pays": "France",
+   "groupe": "France",
+   "lat": 44.889,
+   "lon": 1.2165,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "nature",
+    "calme"
+   ]
+  },
+  "Kuala Lumpur": {
+   "pays": "Malaisie",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 3.139,
+   "lon": 101.6869,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "George Town": {
+   "pays": "Malaisie",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 5.4141,
+   "lon": 100.3288,
+   "aeroport": 2,
+   "region": "Penang",
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "culture"
+   ]
+  },
+  "Malacca": {
+   "pays": "Malaisie",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 2.1896,
+   "lon": 102.2501,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Ipoh": {
+   "pays": "Malaisie",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 4.5975,
+   "lon": 101.0901,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie",
+    "culture",
+    "calme"
+   ]
+  },
+  "Cameron Highlands": {
+   "pays": "Malaisie",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 4.4718,
+   "lon": 101.3767,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Singapour": {
+   "pays": "Singapour",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 1.2903,
+   "lon": 103.852,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "famille",
+    "fete"
+   ]
+  },
+  "Bangkok": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 13.7563,
+   "lon": 100.5018,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete",
+    "culture"
+   ]
+  },
+  "Chiang Mai": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 18.7883,
+   "lon": 98.9853,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "nature",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Phuket": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 7.8804,
+   "lon": 98.3923,
+   "aeroport": 2,
+   "region": "Phuket",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete",
+    "famille"
+   ]
+  },
+  "Krabi": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 8.0863,
+   "lon": 98.9063,
+   "aeroport": 1,
+   "region": "Krabi",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "calme"
+   ]
+  },
+  "Ayutthaya": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 14.3532,
+   "lon": 100.5689,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Chiang Rai": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 19.9105,
+   "lon": 99.8406,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "nature",
+    "calme"
+   ]
+  },
+  "Pattaya": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 12.9236,
+   "lon": 100.8825,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "fete"
+   ]
+  },
+  "Hat Yai": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 7.0086,
+   "lon": 100.4747,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie"
+   ]
+  },
+  "Phnom Penh": {
+   "pays": "Cambodge",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 11.5564,
+   "lon": 104.9282,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "culture"
+   ]
+  },
+  "Siem Reap": {
+   "pays": "Cambodge",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 13.3671,
+   "lon": 103.8448,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Kampot": {
+   "pays": "Cambodge",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 10.6104,
+   "lon": 104.1815,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Vientiane": {
+   "pays": "Laos",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 17.9757,
+   "lon": 102.6331,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Luang Prabang": {
+   "pays": "Laos",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 19.8856,
+   "lon": 102.1347,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "nature",
+    "calme"
+   ]
+  },
+  "Vang Vieng": {
+   "pays": "Laos",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 18.9235,
+   "lon": 102.4478,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "fete"
+   ]
+  },
+  "Hanoï": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 21.0278,
+   "lon": 105.8342,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "culture"
+   ]
+  },
+  "Ha Long": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 20.9599,
+   "lon": 107.0425,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Ninh Binh": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 20.2506,
+   "lon": 105.9745,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Sapa": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 22.3364,
+   "lon": 103.8438,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Hué": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 16.4637,
+   "lon": 107.5909,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture"
+   ]
+  },
+  "Da Nang": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 16.0544,
+   "lon": 108.2022,
+   "aeroport": 2,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "ville",
+    "famille"
+   ]
+  },
+  "Hoi An": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 15.8801,
+   "lon": 108.338,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme",
+    "plage"
+   ]
+  },
+  "Nha Trang": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 12.2388,
+   "lon": 109.1967,
+   "aeroport": 2,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "fete",
+    "famille"
+   ]
+  },
+  "Dalat": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 11.9404,
+   "lon": 108.4583,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Hô Chi Minh-Ville": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 10.8231,
+   "lon": 106.6297,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Jakarta": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -6.2088,
+   "lon": 106.8456,
+   "aeroport": 2,
+   "region": "Java",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Bandung": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -6.9175,
+   "lon": 107.6191,
+   "aeroport": 0,
+   "region": "Java",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature",
+    "ville"
+   ]
+  },
+  "Yogyakarta": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -7.7956,
+   "lon": 110.3695,
+   "aeroport": 1,
+   "region": "Java",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Malang": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -7.9666,
+   "lon": 112.6326,
+   "aeroport": 0,
+   "region": "Java",
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Surabaya": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -7.2575,
+   "lon": 112.7521,
+   "aeroport": 2,
+   "region": "Java",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Denpasar": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -8.6705,
+   "lon": 115.2126,
+   "aeroport": 2,
+   "region": "Bali",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Ubud": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -8.5069,
+   "lon": 115.2625,
+   "aeroport": 0,
+   "region": "Bali",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "nature",
+    "calme",
+    "gastronomie"
+   ]
+  },
+  "Manille": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Luçon)",
+   "lat": 14.5995,
+   "lon": 120.9842,
+   "aeroport": 2,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "fete"
+   ]
+  },
+  "Baguio": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Luçon)",
+   "lat": 16.4023,
+   "lon": 120.596,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Vigan": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Luçon)",
+   "lat": 17.5747,
+   "lon": 120.3869,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Banaue": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Luçon)",
+   "lat": 16.9119,
+   "lon": 121.0594,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Puerto Princesa": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Palawan)",
+   "lat": 9.7392,
+   "lon": 118.7353,
+   "aeroport": 1,
+   "region": "Palawan",
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "El Nido": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Palawan)",
+   "lat": 11.1956,
+   "lon": 119.4075,
+   "aeroport": 1,
+   "region": "Palawan",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Cebu": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Cebu)",
+   "lat": 10.3157,
+   "lon": 123.8854,
+   "aeroport": 2,
+   "region": "Cebu",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "famille"
+   ]
+  },
+  "Tokyo": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete",
+    "culture",
+    "famille"
+   ]
+  },
+  "Kyoto": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 35.0116,
+   "lon": 135.7681,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Osaka": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 34.6937,
+   "lon": 135.5023,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "ville",
+    "fete",
+    "famille"
+   ]
+  },
+  "Hiroshima": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 34.3853,
+   "lon": 132.4553,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Nagoya": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 35.1815,
+   "lon": 136.9066,
+   "aeroport": 2,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville",
+    "gastronomie"
+   ]
+  },
+  "Kanazawa": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 36.5613,
+   "lon": 136.6562,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Nara": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 34.6851,
+   "lon": 135.8048,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "famille",
+    "calme"
+   ]
+  },
+  "Hakone": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 35.2324,
+   "lon": 139.1069,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Nikko": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 36.7199,
+   "lon": 139.6982,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "nature"
+   ]
+  },
+  "Takayama": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 36.1461,
+   "lon": 137.2522,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "nature",
+    "calme"
+   ]
+  },
+  "Sendai": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 38.2682,
+   "lon": 140.8694,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie",
+    "nature"
+   ]
+  },
+  "Fukuoka": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 33.5904,
+   "lon": 130.4017,
+   "aeroport": 2,
+   "region": "Kyushu",
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "ville",
+    "fete"
+   ]
+  },
+  "Sapporo": {
+   "pays": "Japon",
+   "groupe": "Japon (Hokkaido)",
+   "lat": 43.0618,
+   "lon": 141.3545,
+   "aeroport": 2,
+   "region": "Hokkaido",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "gastronomie",
+    "nature"
+   ]
+  },
+  "Séoul": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete",
+    "culture"
+   ]
+  },
+  "Busan": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud",
+   "lat": 35.1796,
+   "lon": 129.0756,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "gastronomie",
+    "ville"
+   ]
+  },
+  "Gyeongju": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud",
+   "lat": 35.8562,
+   "lon": 129.2247,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Jeonju": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud",
+   "lat": 35.8242,
+   "lon": 127.148,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie",
+    "culture"
+   ]
+  },
+  "Sokcho": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud",
+   "lat": 38.207,
+   "lon": 128.5918,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "Jeju": {
+   "pays": "Corée du Sud",
+   "groupe": "Corée du Sud (Jeju)",
+   "lat": 33.4996,
+   "lon": 126.5312,
+   "aeroport": 1,
+   "region": "Jeju",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "plage",
+    "famille"
+   ]
+  },
+  "Taipei": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 25.033,
+   "lon": 121.5654,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Taichung": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 24.1477,
+   "lon": 120.6736,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Tainan": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 22.9999,
+   "lon": 120.227,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Kaohsiung": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 22.6273,
+   "lon": 120.3014,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "ville",
+    "gastronomie"
+   ]
+  },
+  "Hualien": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 23.9872,
+   "lon": 121.6015,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Pékin": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "culture",
+    "ville",
+    "gastronomie"
+   ]
+  },
+  "Shanghai": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Xi'an": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 34.3416,
+   "lon": 108.9398,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "gastronomie"
+   ]
+  },
+  "Chengdu": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 30.5728,
+   "lon": 104.0668,
+   "aeroport": 2,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "gastronomie",
+    "nature",
+    "famille"
+   ]
+  },
+  "Guilin": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 25.2736,
+   "lon": 110.29,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Hangzhou": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 30.2741,
+   "lon": 120.1551,
+   "aeroport": 2,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "culture",
+    "calme"
+   ]
+  },
+  "Suzhou": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 31.2989,
+   "lon": 120.5853,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Canton": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 23.1291,
+   "lon": 113.2644,
+   "aeroport": 2,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "gastronomie",
+    "ville"
+   ]
+  },
+  "Hong Kong": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 22.3193,
+   "lon": 114.1694,
+   "aeroport": 2,
+   "region": "Hong Kong",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "ville",
+    "gastronomie",
+    "fete"
+   ]
+  },
+  "Zhangjiajie": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 29.1171,
+   "lon": 110.4792,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Canggu": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -8.6478,
+   "lon": 115.1385,
+   "aeroport": 0,
+   "region": "Bali",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete"
+   ]
+  },
+  "Uluwatu": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Java et Bali)",
+   "lat": -8.8291,
+   "lon": 115.0849,
+   "aeroport": 0,
+   "region": "Bali",
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Mataram": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Lombok)",
+   "lat": -8.5833,
+   "lon": 116.1167,
+   "aeroport": 1,
+   "region": "Lombok",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Senggigi": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Lombok)",
+   "lat": -8.4917,
+   "lon": 116.0447,
+   "aeroport": 0,
+   "region": "Lombok",
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "calme"
+   ]
+  },
+  "Kuta Lombok": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Lombok)",
+   "lat": -8.895,
+   "lon": 116.277,
+   "aeroport": 0,
+   "region": "Lombok",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "calme"
+   ]
+  },
+  "Surat Thani": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 9.1382,
+   "lon": 99.3215,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Koh Samui": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Samui)",
+   "lat": 9.512,
+   "lon": 100.0136,
+   "aeroport": 1,
+   "region": "Îles du golfe de Thaïlande",
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "calme",
+    "famille"
+   ]
+  },
+  "Koh Phangan": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Phangan)",
+   "lat": 9.712,
+   "lon": 99.994,
+   "aeroport": 0,
+   "region": "Îles du golfe de Thaïlande",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete",
+    "calme"
+   ]
+  },
+  "Koh Tao": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Tao)",
+   "lat": 10.0956,
+   "lon": 99.8404,
+   "aeroport": 0,
+   "region": "Îles du golfe de Thaïlande",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Pai": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 19.3583,
+   "lon": 98.4404,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "calme",
+    "fete"
+   ]
+  },
+  "Koh Lanta": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 7.624,
+   "lon": 99.043,
+   "aeroport": 0,
+   "region": "Krabi",
+   "popularite": 2,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "plage",
+    "calme",
+    "famille",
+    "nature"
+   ]
+  },
+  "Hua Hin": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 12.5684,
+   "lon": 99.9577,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "famille",
+    "gastronomie",
+    "calme"
+   ]
+  },
+  "Kanchanaburi": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 14.0228,
+   "lon": 99.5328,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "culture",
+    "calme"
+   ]
+  },
+  "Sukhothai": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 17.0071,
+   "lon": 99.8235,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Khao Sok": {
+   "pays": "Thaïlande",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 8.922,
+   "lon": 98.528,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Koh Phi Phi": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Phi Phi)",
+   "lat": 7.7407,
+   "lon": 98.7784,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "fete",
+    "nature"
+   ]
+  },
+  "Koh Lipe": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Lipe)",
+   "lat": 6.4886,
+   "lon": 99.3047,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "calme",
+    "nature"
+   ]
+  },
+  "Koh Chang": {
+   "pays": "Thaïlande",
+   "groupe": "Thaïlande (Koh Chang)",
+   "lat": 12.055,
+   "lon": 102.325,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "calme",
+    "famille"
+   ]
+  },
+  "Phu Quoc": {
+   "pays": "Vietnam",
+   "groupe": "Vietnam (Phu Quoc)",
+   "lat": 10.217,
+   "lon": 103.96,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "plage",
+    "calme",
+    "famille"
+   ]
+  },
+  "Mui Ne": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 10.933,
+   "lon": 108.287,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Ha Giang": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 22.8233,
+   "lon": 104.9836,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Phong Nha": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 17.6,
+   "lon": 106.31,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature"
+   ]
+  },
+  "Can Tho": {
+   "pays": "Vietnam",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 10.0452,
+   "lon": 105.7469,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "gastronomie"
+   ]
+  },
+  "Battambang": {
+   "pays": "Cambodge",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 13.0957,
+   "lon": 103.2022,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "culture",
+    "calme"
+   ]
+  },
+  "Sihanoukville": {
+   "pays": "Cambodge",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 10.6093,
+   "lon": 103.5296,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "plage"
+   ]
+  },
+  "Koh Rong": {
+   "pays": "Cambodge",
+   "groupe": "Cambodge (Koh Rong)",
+   "lat": 10.7,
+   "lon": 103.26,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete",
+    "calme"
+   ]
+  },
+  "Pakse": {
+   "pays": "Laos",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 15.1202,
+   "lon": 105.7999,
+   "aeroport": 1,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "culture",
+    "nature"
+   ]
+  },
+  "Si Phan Don": {
+   "pays": "Laos",
+   "groupe": "Asie du Sud-Est (continent)",
+   "lat": 13.957,
+   "lon": 105.914,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Nusa Penida": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Nusa Penida)",
+   "lat": -8.7275,
+   "lon": 115.5444,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "Gili Trawangan": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Gili)",
+   "lat": -8.35,
+   "lon": 116.04,
+   "aeroport": 0,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete",
+    "calme"
+   ]
+  },
+  "Labuan Bajo": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Flores)",
+   "lat": -8.4964,
+   "lon": 119.8877,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "Medan": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Sumatra)",
+   "lat": 3.5952,
+   "lon": 98.6722,
+   "aeroport": 2,
+   "region": "Sumatra",
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville",
+    "gastronomie"
+   ]
+  },
+  "Lac Toba": {
+   "pays": "Indonésie",
+   "groupe": "Indonésie (Sumatra)",
+   "lat": 2.67,
+   "lon": 98.87,
+   "aeroport": 0,
+   "region": "Sumatra",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Langkawi": {
+   "pays": "Malaisie",
+   "groupe": "Malaisie (Langkawi)",
+   "lat": 6.35,
+   "lon": 99.8,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "famille"
+   ]
+  },
+  "Kota Kinabalu": {
+   "pays": "Malaisie",
+   "groupe": "Malaisie (Sabah)",
+   "lat": 5.9804,
+   "lon": 116.0735,
+   "aeroport": 2,
+   "region": "Bornéo",
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "plage"
+   ]
+  },
+  "Kuching": {
+   "pays": "Malaisie",
+   "groupe": "Malaisie (Sarawak)",
+   "lat": 1.5533,
+   "lon": 110.3592,
+   "aeroport": 1,
+   "region": "Bornéo",
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "culture"
+   ]
+  },
+  "Perhentian": {
+   "pays": "Malaisie",
+   "groupe": "Malaisie (Perhentian)",
+   "lat": 5.91,
+   "lon": 102.74,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "calme",
+    "nature"
+   ]
+  },
+  "Tioman": {
+   "pays": "Malaisie",
+   "groupe": "Malaisie (Tioman)",
+   "lat": 2.82,
+   "lon": 104.16,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature",
+    "calme"
+   ]
+  },
+  "Boracay": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Boracay)",
+   "lat": 11.9674,
+   "lon": 121.9248,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "fete"
+   ]
+  },
+  "Coron": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Coron)",
+   "lat": 12.005,
+   "lon": 120.204,
+   "aeroport": 1,
+   "popularite": 1,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Bohol": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Bohol)",
+   "lat": 9.6476,
+   "lon": 123.8546,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "plage",
+    "famille"
+   ]
+  },
+  "Siargao": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Siargao)",
+   "lat": 9.784,
+   "lon": 126.159,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 4,
+   "gouts": [
+    "plage",
+    "nature",
+    "fete"
+   ]
+  },
+  "Moalboal": {
+   "pays": "Philippines",
+   "groupe": "Philippines (Cebu)",
+   "lat": 9.94,
+   "lon": 123.395,
+   "aeroport": 0,
+   "region": "Cebu",
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  },
+  "Okinawa": {
+   "pays": "Japon",
+   "groupe": "Japon (Okinawa)",
+   "lat": 26.2124,
+   "lon": 127.6809,
+   "aeroport": 2,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "plage",
+    "culture",
+    "famille"
+   ]
+  },
+  "Kawaguchiko": {
+   "pays": "Japon",
+   "groupe": "Japon",
+   "lat": 35.5,
+   "lon": 138.76,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Yangshuo": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 24.7781,
+   "lon": 110.4966,
+   "aeroport": 0,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "nature",
+    "calme"
+   ]
+  },
+  "Lijiang": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 26.8721,
+   "lon": 100.2299,
+   "aeroport": 1,
+   "popularite": 2,
+   "nuits_conseillees": 3,
+   "gouts": [
+    "culture",
+    "nature"
+   ]
+  },
+  "Kunming": {
+   "pays": "Chine",
+   "groupe": "Chine",
+   "lat": 25.0389,
+   "lon": 102.7183,
+   "aeroport": 2,
+   "popularite": 3,
+   "nuits_conseillees": 1,
+   "gouts": [
+    "ville"
+   ]
+  },
+  "Kenting": {
+   "pays": "Taïwan",
+   "groupe": "Taïwan",
+   "lat": 21.9447,
+   "lon": 120.798,
+   "aeroport": 0,
+   "popularite": 3,
+   "nuits_conseillees": 2,
+   "gouts": [
+    "plage",
+    "nature"
+   ]
+  }
+ }
+}
