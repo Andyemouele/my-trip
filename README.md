@@ -48,9 +48,14 @@ permis de tester l'assistant sur mes propres voyages, passés et à venir, ainsi
 Python 3.10 ou plus. Le programme n'utilise que la bibliothèque standard ; seuls les tests
 demandent `pytest`.
 
-1. Décompresser le fichier « projet python IA - rendu final.zip » dans un dossier vide.
-2. Ouvrir un terminal dans le dossier « projet python IA » (sous Windows : taper `cmd` dans la
-   barre d'adresse de l'explorateur), puis :
+Récupérer le projet, au choix :
+
+- depuis GitHub : `git clone https://github.com/Andyemouele/my-trip.git`, puis `cd my-trip` ;
+- depuis le zip : décompresser « projet python IA - rendu final.zip » dans un dossier vide, puis
+  ouvrir un terminal dans le dossier « projet python IA » (sous Windows : taper `cmd` dans la
+  barre d'adresse de l'explorateur).
+
+Puis installer la dépendance des tests :
 
 ```bash
 pip install -r requirements.txt
